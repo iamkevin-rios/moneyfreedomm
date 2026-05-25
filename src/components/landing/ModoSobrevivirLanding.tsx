@@ -81,13 +81,17 @@ export function ModoSobrevivirLanding() {
 /* ---------- Top urgency bar ---------- */
 function TopBar() {
   return (
-    <div className="w-full bg-foreground text-background text-center text-xs sm:text-sm py-2.5 px-4">
-      <span className="inline-flex items-center gap-2">
-        <Flame className="h-3.5 w-3.5 text-orange-400" />
-        Precio de lanzamiento: <strong className="text-white">$5 USD</strong>
-        <span className="opacity-60">·</span>
-        Después sube a <span className="line-through opacity-70">$35</span> y no baja
-      </span>
+    <div className="w-full bg-foreground text-background py-2 px-3">
+      <div className="mx-auto max-w-5xl flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-center text-[11px] sm:text-sm leading-tight">
+        <span className="inline-flex items-center gap-1.5">
+          <Flame className="h-3.5 w-3.5 text-orange-400 flex-shrink-0" />
+          <span>Lanzamiento: <strong className="text-white">$5 USD</strong></span>
+        </span>
+        <span className="hidden sm:inline opacity-60">·</span>
+        <span className="opacity-80">
+          Después sube a <span className="line-through opacity-70">$35</span> y no baja
+        </span>
+      </div>
     </div>
   );
 }
