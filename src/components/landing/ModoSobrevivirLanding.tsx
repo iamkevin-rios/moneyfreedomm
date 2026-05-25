@@ -99,7 +99,7 @@ function TopBar() {
 /* ---------- Hero ---------- */
 function Hero() {
   return (
-    <section className="relative overflow-hidden pt-16 pb-20 md:pt-24 md:pb-28">
+    <section className="relative overflow-hidden pt-10 pb-14 sm:pt-16 sm:pb-20 md:pt-24 md:pb-28">
       <div
         className="absolute inset-0 top-[20%] pointer-events-none"
         style={{
@@ -107,14 +107,14 @@ function Hero() {
             "radial-gradient(ellipse 80% 60% at 50% 40%, oklch(0.94 0.08 80 / 0.6), transparent 70%)",
         }}
       />
-      <div className="relative mx-auto max-w-4xl px-6 text-center">
-        <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground mb-6">
-          <Sparkles className="h-3 w-3 text-primary" />
-          Sistema anti-caos financiero · hecho para Latinoamérica
+      <div className="relative mx-auto max-w-4xl px-5 sm:px-6 text-center">
+        <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-[11px] sm:text-xs font-medium text-muted-foreground mb-5 sm:mb-6 max-w-full">
+          <Sparkles className="h-3 w-3 text-primary flex-shrink-0" />
+          <span className="truncate">Sistema anti-caos · hecho para Latinoamérica</span>
         </span>
 
         <h1
-          className="text-3xl font-bold tracking-tight md:text-5xl lg:text-6xl opacity-0 animate-fade-up"
+          className="text-[1.65rem] sm:text-3xl font-bold tracking-tight md:text-5xl lg:text-6xl opacity-0 animate-fade-up"
           style={{ lineHeight: 1.1, letterSpacing: "-0.025em", textWrap: "balance" }}
         >
           ¿Por qué hay gente que <span className="text-primary">gana menos que tú</span> y ahorra más?
@@ -122,20 +122,20 @@ function Hero() {
         </h1>
 
         <p
-          className="mx-auto mt-6 max-w-2xl text-base md:text-lg text-muted-foreground opacity-0 animate-fade-up-delay"
+          className="mx-auto mt-5 sm:mt-6 max-w-2xl text-sm sm:text-base md:text-lg text-muted-foreground opacity-0 animate-fade-up-delay"
           style={{ textWrap: "pretty" }}
         >
           Sin prohibirte nada. Sin complicarte la vida. Sin fórmulas tediosas que no aplican aquí.
         </p>
 
-        <div className="mt-10 opacity-0 animate-fade-up-delay">
-          <CTA label="Quiero acceso al sistema · $5" sub="Acceso inmediato · Garantía 7 días sin preguntas" />
+        <div className="mt-8 sm:mt-10 opacity-0 animate-fade-up-delay px-2 sm:px-0">
+          <CTA label="Quiero acceso al sistema · $5" sub="Acceso inmediato · Garantía 7 días" />
         </div>
 
-        <div className="mt-10 flex items-center justify-center gap-6 text-xs text-muted-foreground flex-wrap">
-          <span className="flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-primary" /> +2,847 personas dentro</span>
-          <span className="flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5 text-primary" /> 7 días de garantía</span>
-          <span className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5 text-primary" /> 15 min por semana</span>
+        <div className="mt-8 sm:mt-10 flex items-center justify-center gap-x-4 gap-y-2 text-[11px] sm:text-xs text-muted-foreground flex-wrap">
+          <span className="flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-primary" /> +2,847 dentro</span>
+          <span className="flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5 text-primary" /> 7 días garantía</span>
+          <span className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5 text-primary" /> 15 min/semana</span>
         </div>
       </div>
     </section>
