@@ -677,9 +677,9 @@ function Footer() {
     <footer className="border-t border-border py-10">
       <div className="mx-auto max-w-6xl px-6 text-center">
         <p className="text-sm font-semibold text-foreground">MODO SOBREVIVIR 2026</p>
-        <p className="mt-2 text-xs text-muted-foreground">
-          © {new Date().getFullYear()} Thayson. Todos los derechos reservados.
-        </p>
+        \\u003cp className=\\\"mt-2 text-xs text-muted-foreground\\\"\\u003e
+          {\\\"\\\\n\\\"}
+        \\u003cp/\\u003e
       </div>
     </footer>
   );
