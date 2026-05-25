@@ -105,10 +105,6 @@ function Hero() {
         }}
       />
       <div className="relative mx-auto max-w-4xl px-5 sm:px-6 text-center">
-        <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-[11px] sm:text-xs font-medium text-muted-foreground mb-5 sm:mb-6 max-w-full">
-          <Sparkles className="h-3 w-3 text-primary flex-shrink-0" />
-          <span className="truncate">​</span>
-        </span>
 
         <h1
           className="text-[1.65rem] sm:text-3xl font-bold tracking-tight md:text-5xl lg:text-6xl opacity-0 animate-fade-up"
