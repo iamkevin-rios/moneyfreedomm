@@ -654,10 +654,15 @@ function FinalCTA() {
           <p className="text-background/70 mb-8 max-w-xl mx-auto">
             Puedes seguir esperando que mágicamente se solucione... o puedes invertir <strong className="text-background">$5</strong> en el sistema que ya ayudó a <strong className="text-background">2,847 personas</strong> a salir del caos.
           </p>
-          <Button variant="hero" size="xl" asChild className="shadow-xl shadow-primary/30">
+          <Button
+            variant="hero"
+            size="xl"
+            asChild
+            className="shadow-xl shadow-primary/30 w-full sm:w-auto max-w-full h-auto min-h-12 py-3 px-5 sm:px-10 whitespace-normal text-center leading-snug text-sm sm:text-base"
+          >
             <a href={CHECKOUT_URL}>
-              QUIERO ACCESO INMEDIATO AL SISTEMA
-              <ArrowRight className="ml-1 h-5 w-5" />
+              <span className="break-words">Quiero acceso inmediato · $5</span>
+              <ArrowRight className="ml-1 h-5 w-5 flex-shrink-0" />
             </a>
           </Button>
           <p className="mt-5 text-xs text-background/60">
