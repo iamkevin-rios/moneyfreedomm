@@ -110,7 +110,7 @@ function Hero() {
           className="text-muted-foreground tracking-tight md:text-5xl lg:text-6xl opacity-0 animate-fade-up font-bold py-0 font-sans text-2xl my-0 mt-0 mb-0"
           style={{ lineHeight: 1.1, letterSpacing: "-0.025em", textWrap: "balance" }}
         >
-          ¿Por qué hay gente que gana menos que tú y ahorra más? Esto es lo que hacen diferente
+          Un método simple para organizar lo que ganas, controlar en qué lo gastas y empezar a ahorrar — sin necesitar ganar más.
         </h1>
 
         <p
