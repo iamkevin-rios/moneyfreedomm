@@ -33,16 +33,21 @@ function useReveal<T extends HTMLElement>() {
 
 function CTA({ label, sub }: { label: string; sub?: string }) {
   return (
-    <div className="flex flex-col items-center gap-3">
-      <Button variant="hero" size="xl" asChild className="shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all">
+    <div className="flex flex-col items-center gap-3 w-full">
+      <Button
+        variant="hero"
+        size="xl"
+        asChild
+        className="shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all w-full sm:w-auto max-w-full h-auto min-h-12 py-3 px-5 sm:px-10 whitespace-normal text-center leading-snug text-sm sm:text-base"
+      >
         <a href={CHECKOUT_URL}>
-          {label}
-          <ArrowRight className="ml-1 h-5 w-5" />
+          <span className="break-words">{label}</span>
+          <ArrowRight className="ml-1 h-5 w-5 flex-shrink-0" />
         </a>
       </Button>
       {sub && (
-        <p className="text-xs text-muted-foreground flex items-center gap-2">
-          <Lock className="h-3 w-3" /> {sub}
+        <p className="text-xs text-muted-foreground flex items-center gap-2 text-center px-2">
+          <Lock className="h-3 w-3 flex-shrink-0" /> <span>{sub}</span>
         </p>
       )}
     </div>
