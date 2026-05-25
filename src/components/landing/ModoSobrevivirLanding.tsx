@@ -114,7 +114,7 @@ function Hero() {
         </h1>
 
         <p
-          className="mx-auto mt-5 sm:mt-6 max-w-2xl text-sm sm:text-base md:text-lg text-muted-foreground opacity-0 animate-fade-up-delay"
+          className="mx-auto mt-5 sm:mt-6 max-w-2xl text-sm sm:text-base md:text-lg text-muted-foreground opacity-0 animate-fade-up-delay text-xl"
           style={{ textWrap: "pretty" }}
         >
           Sin prohibirte nada. Sin complicarte la vida. Sin fórmulas tediosas que no aplican aquí.
