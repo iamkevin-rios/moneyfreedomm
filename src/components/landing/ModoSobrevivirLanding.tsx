@@ -107,7 +107,7 @@ function Hero() {
       <div className="relative mx-auto max-w-4xl px-5 sm:px-6 text-center">
 
         <h1
-          className="text-muted-foreground tracking-tight md:text-5xl lg:text-6xl opacity-0 animate-fade-up font-bold my-0 py-0 text-lg font-sans"
+          className="text-muted-foreground tracking-tight md:text-5xl lg:text-6xl opacity-0 animate-fade-up font-bold py-0 font-sans text-2xl my-0 mt-0 mb-0"
           style={{ lineHeight: 1.1, letterSpacing: "-0.025em", textWrap: "balance" }}
         >
           ¿Por qué hay gente que gana menos que tú y ahorra más? Esto es lo que hacen diferente
