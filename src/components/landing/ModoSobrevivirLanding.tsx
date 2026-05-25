@@ -82,15 +82,12 @@ export function ModoSobrevivirLanding() {
 function TopBar() {
   return (
     <div className="w-full bg-foreground text-background py-2 px-3">
-      <div className="mx-auto max-w-5xl flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-center text-[11px] sm:text-sm leading-tight">
-        <span className="inline-flex items-center gap-1.5">
-          <Flame className="h-3.5 w-3.5 text-orange-400 flex-shrink-0" />
-          <span>Lanzamiento: <strong className="text-white">$5 USD</strong></span>
-        </span>
-        <span className="hidden sm:inline opacity-60">·</span>
-        <span className="opacity-80">
-          Después sube a <span className="line-through opacity-70">$35</span> y no baja
-        </span>
+      <div className="mx-auto max-w-5xl flex items-center justify-center gap-2 text-center">
+        <Flame className="h-3.5 w-3.5 text-orange-400 flex-shrink-0 animate-pulse" />
+        <div className="flex flex-col text-[11px] sm:text-xs font-bold leading-[1.1] uppercase tracking-wide">
+          <span>Precio de lanzamiento:</span>
+          <span className="text-primary">$5 USD</span>
+        </div>
       </div>
     </div>
   );
@@ -668,9 +665,9 @@ function FinalCTA() {
           <p className="mt-5 text-xs text-background/60">
             Acceso inmediato después del pago · Garantía 7 días sin preguntas · Solo $5 USD
           </p>
-          <p className="mt-4 text-xs text-orange-300 flex items-center justify-center gap-2">
-            <Clock className="h-3.5 w-3.5" />
-            Precio de lanzamiento: $5. Después sube a $35 y no baja.
+          <p className="mt-4 text-[11px] sm:text-xs text-orange-300 flex items-center justify-center gap-2 text-center leading-tight">
+            <Clock className="h-3.5 w-3.5 flex-shrink-0" />
+            <span>Precio de lanzamiento:<br />$5 USD</span>
           </p>
         </div>
       </div>
