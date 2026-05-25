@@ -677,9 +677,9 @@ function Footer() {
     <footer className="border-t border-border py-10">
       <div className="mx-auto max-w-6xl px-6 text-center">
         <p className="text-sm font-semibold text-foreground">MODO SOBREVIVIR 2026</p>
-        \\u003cp className=\\\"mt-2 text-xs text-muted-foreground\\\"\\u003e
-          {\\\"\\\\n\\\"}
-        \\u003cp/\\u003e
+        <p className="mt-2 text-xs text-muted-foreground">
+          {"\n"}
+        </p>
       </div>
     </footer>
   );
