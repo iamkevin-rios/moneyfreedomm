@@ -56,7 +56,7 @@ function CTA({ label, sub }: { label: string; sub?: string }) {
 
 export function ModoSobrevivirLanding() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <TopBar />
       <Hero />
       <Hook />
