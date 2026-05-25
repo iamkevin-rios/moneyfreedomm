@@ -84,7 +84,7 @@ function TopBar() {
     <div className="w-full bg-foreground text-background py-2 px-3">
       <div className="mx-auto max-w-5xl flex items-center justify-center gap-2 text-center">
         <Flame className="h-3.5 w-3.5 text-orange-400 flex-shrink-0 animate-pulse" />
-        <div className="flex flex-col sm:flex-row sm:items-center sm:gap-1.5 text-[11px] sm:text-sm font-bold leading-tight uppercase tracking-wide">
+        <div className="flex flex-col text-[11px] sm:text-xs font-bold leading-[1.1] uppercase tracking-wide">
           <span>Precio de lanzamiento:</span>
           <span className="text-primary">$5 USD</span>
         </div>
