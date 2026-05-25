@@ -114,7 +114,7 @@ function Hero() {
         </h1>
 
         <p
-          className="mx-auto mt-5 sm:mt-6 max-w-2xl text-sm sm:text-base md:text-lg text-muted-foreground opacity-0 animate-fade-up-delay text-xl"
+          className="mx-auto mt-5 sm:mt-6 max-w-2xl sm:text-base md:text-lg text-muted-foreground opacity-0 animate-fade-up-delay text-base"
           style={{ textWrap: "pretty" }}
         >
           Un método simple para organizar lo que ganas, controlar en qué lo gastas y empezar a ahorrar — sin necesitar ganar más.
