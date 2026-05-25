@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Check, X, ShieldCheck, Sparkles, Flame, Clock, Lock } from "lucide-react";
+import heroMockup from "@/assets/hero-mockup.png";
 import {
   Accordion,
   AccordionContent,
@@ -119,6 +120,15 @@ function Hero() {
         >
           Un método simple para organizar lo que ganas, controlar en qué lo gastas y empezar a ahorrar — sin necesitar ganar más.
         </p>
+
+        <div className="mt-8 sm:mt-10 opacity-0 animate-fade-up-delay">
+          <img
+            src={heroMockup}
+            alt="Mujer mostrando guía práctica para ahorrar y administrar tus finanzas"
+            className="mx-auto w-full max-w-2xl rounded-2xl shadow-xl"
+            loading="eager"
+          />
+        </div>
 
         <div className="mt-8 sm:mt-10 opacity-0 animate-fade-up-delay px-2 sm:px-0">
           <CTA label="Quiero acceso al sistema · $5" sub="Acceso inmediato · Garantía 7 días" />
