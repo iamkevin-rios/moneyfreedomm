@@ -107,11 +107,11 @@ function Hero() {
       <div className="relative mx-auto max-w-4xl px-5 sm:px-6 text-center">
 
         <h1
-          className="text-[1.65rem] sm:text-3xl font-bold tracking-tight md:text-5xl lg:text-6xl opacity-0 animate-fade-up"
+          className="text-muted-foreground text-3xl font-bold tracking-tight md:text-5xl lg:text-6xl opacity-0 animate-fade-up"
           style={{ lineHeight: 1.1, letterSpacing: "-0.025em", textWrap: "balance" }}
         >
-          ¿Por qué hay gente que <span className="text-primary">gana menos que tú</span> y ahorra más?
-          <br className="hidden md:block" /> Esto es lo que hacen diferente.
+          Acceso inmediato después del pago ·
+          <br /> Garantía 7 días sin preguntas ·
         </h1>
 
         <p
