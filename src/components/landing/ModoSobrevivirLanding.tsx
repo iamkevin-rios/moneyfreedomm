@@ -131,7 +131,7 @@ function Hero() {
         </div>
 
         <div className="mt-8 sm:mt-10 opacity-0 animate-fade-up-delay px-2 sm:px-0">
-          <CTA label="Quiero acceso al sistema · $5" sub="\n" />
+          <CTA label="Quiero acceso al sistema · $5" />
         </div>
 
         <div className="mt-8 sm:mt-10 flex items-center justify-center gap-x-4 gap-y-2 text-[11px] sm:text-xs text-muted-foreground flex-wrap">
