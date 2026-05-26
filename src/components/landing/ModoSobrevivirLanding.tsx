@@ -158,7 +158,7 @@ function Hook() {
           transition: "all 0.7s cubic-bezier(0.2, 0.8, 0.2, 1)",
         }}
       >
-        <h2 className="text-2xl md:text-3xl font-semibold tracking-tight mb-8" style={{ letterSpacing: "-0.02em" }}>
+        <h2 className="text-2xl md:text-3xl font-semibold tracking-tight mb-8 text-center" style={{ letterSpacing: "-0.02em" }}>
           ¿Te suena familiar esto?
         </h2>
         <div className="space-y-5 text-base md:text-lg text-foreground/85 leading-relaxed">
@@ -171,7 +171,7 @@ function Hook() {
             El delivery de ayer. Los cafés de la mañana. Esa compra "pequeñita" en Instagram que te convenció con un 50% de descuento. El Uber porque "solo por esta vez".
           </p>
           <p>Y ahí estás otra vez, calculando si te alcanza para llegar a fin de mes.</p>
-          <p className="text-xl font-semibold text-foreground pt-2">
+          <p className="text-2xl md:text-3xl font-bold text-foreground pt-4 text-center" style={{ letterSpacing: "-0.02em" }}>
             No estás solo. Y no es tu culpa.
           </p>
         </div>
