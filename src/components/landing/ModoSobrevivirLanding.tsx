@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Check, X, ShieldCheck, Sparkles, Flame, Clock, Lock } from "lucide-react";
+import { ArrowRight, Check, X, ShieldCheck, Sparkles, Flame, Clock, Lock, Users } from "lucide-react";
 import heroMockup from "@/assets/hero-mockup.png";
 import {
   Accordion,
@@ -135,7 +135,7 @@ function Hero() {
         </div>
 
         <div className="mt-8 sm:mt-10 flex items-center justify-center gap-x-4 gap-y-2 text-[11px] sm:text-xs text-muted-foreground flex-wrap">
-          <span className="flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-primary" /> + 2847 personas satisfechas</span>
+          <span className="flex items-center gap-1.5"><Users className="h-3.5 w-3.5 text-primary" /> + 2847 personas satisfechas</span>
           <span className="flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5 text-primary" /> 7 días garantía</span>
           <span className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5 text-primary" /> 15 min/semana</span>
         </div>
