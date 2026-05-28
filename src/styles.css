@@ -98,6 +98,19 @@ html {
   100% { transform: translateX(-50%); }
 }
 
+@keyframes cta-shake {
+  0%, 88%, 100% { transform: translate3d(0, 0, 0) rotate(0); }
+  90% { transform: translate3d(-2px, 0, 0) rotate(-1deg); }
+  92% { transform: translate3d(3px, 0, 0) rotate(1deg); }
+  94% { transform: translate3d(-3px, 0, 0) rotate(-1deg); }
+  96% { transform: translate3d(2px, 0, 0) rotate(0.5deg); }
+  98% { transform: translate3d(-1px, 0, 0) rotate(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cta-shake { animation: none !important; }
+}
+
 :root {
   --radius: 0.625rem;
   --background: oklch(0.99 0.002 230);
