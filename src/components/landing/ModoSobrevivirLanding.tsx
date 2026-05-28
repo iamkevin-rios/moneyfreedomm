@@ -10,6 +10,8 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
+const PRICING_ANCHOR = "#checkout";
+// TODO: reemplazar con la URL real del checkout de pago
 const CHECKOUT_URL = "#checkout";
 
 function useReveal<T extends HTMLElement>() {
@@ -33,17 +35,42 @@ function useReveal<T extends HTMLElement>() {
   return { ref, visible };
 }
 
-function CTA({ label, sub }: { label: string; sub?: string }) {
+/** Resalta el precio (ej. "$5") en rojo y un poco más grande dentro del label */
+function renderCtaLabel(label: string) {
+  const parts = label.split(/(\$\d+)/g);
+  return parts.map((part, i) =>
+    /^\$\d+$/.test(part) ? (
+      <span
+        key={i}
+        className="text-red-500 font-extrabold text-lg sm:text-xl"
+      >
+        {part}
+      </span>
+    ) : (
+      <span key={i}>{part}</span>
+    )
+  );
+}
+
+function CTA({
+  label,
+  sub,
+  href = CHECKOUT_URL,
+}: {
+  label: string;
+  sub?: string;
+  href?: string;
+}) {
   return (
     <div className="flex flex-col items-center gap-3 w-full">
       <Button
         variant="hero"
         size="xl"
         asChild
-        className="shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all w-full sm:w-auto max-w-full h-auto min-h-12 py-3 px-5 sm:px-10 whitespace-normal text-center leading-snug text-sm sm:text-base"
+        className="shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all w-full sm:w-auto max-w-full h-auto min-h-12 py-3 px-5 sm:px-10 whitespace-normal text-center leading-snug text-sm sm:text-base animate-cta-shake"
       >
-        <a href={CHECKOUT_URL}>
-          <span className="break-words">{label}</span>
+        <a href={href}>
+          <span className="break-words">{renderCtaLabel(label)}</span>
           <ArrowRight className="ml-1 h-5 w-5 flex-shrink-0" />
         </a>
       </Button>
@@ -132,7 +159,7 @@ function Hero() {
         </div>
 
         <div className="mt-8 sm:mt-10 opacity-0 animate-fade-up-delay px-2 sm:px-0">
-          <CTA label="Quiero acceso al sistema · $5" />
+          <CTA label="Quiero acceso al sistema · $5" href={PRICING_ANCHOR} />
         </div>
 
         <div className="mt-8 sm:mt-10 flex items-center justify-center gap-x-4 gap-y-2 text-[11px] sm:text-xs text-muted-foreground flex-wrap">
@@ -669,10 +696,13 @@ function FinalCTA() {
             variant="hero"
             size="xl"
             asChild
-            className="shadow-xl shadow-primary/30 w-full sm:w-auto max-w-full h-auto min-h-12 py-3 px-5 sm:px-10 whitespace-normal text-center leading-snug text-sm sm:text-base"
+            className="shadow-xl shadow-primary/30 w-full sm:w-auto max-w-full h-auto min-h-12 py-3 px-5 sm:px-10 whitespace-normal text-center leading-snug text-sm sm:text-base animate-cta-shake"
           >
             <a href={CHECKOUT_URL}>
-              <span className="break-words">Quiero acceso inmediato · $5</span>
+              <span className="break-words">
+                Quiero acceso inmediato ·{" "}
+                <span className="text-red-500 font-extrabold text-lg sm:text-xl">$5</span>
+              </span>
               <ArrowRight className="ml-1 h-5 w-5 flex-shrink-0" />
             </a>
           </Button>
