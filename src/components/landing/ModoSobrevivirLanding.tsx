@@ -696,10 +696,13 @@ function FinalCTA() {
             variant="hero"
             size="xl"
             asChild
-            className="shadow-xl shadow-primary/30 w-full sm:w-auto max-w-full h-auto min-h-12 py-3 px-5 sm:px-10 whitespace-normal text-center leading-snug text-sm sm:text-base"
+            className="shadow-xl shadow-primary/30 w-full sm:w-auto max-w-full h-auto min-h-12 py-3 px-5 sm:px-10 whitespace-normal text-center leading-snug text-sm sm:text-base animate-cta-shake"
           >
             <a href={CHECKOUT_URL}>
-              <span className="break-words">Quiero acceso inmediato · $5</span>
+              <span className="break-words">
+                Quiero acceso inmediato ·{" "}
+                <span className="text-red-500 font-extrabold text-lg sm:text-xl">$5</span>
+              </span>
               <ArrowRight className="ml-1 h-5 w-5 flex-shrink-0" />
             </a>
           </Button>
