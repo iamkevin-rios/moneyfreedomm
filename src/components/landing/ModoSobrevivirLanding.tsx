@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Check, X, ShieldCheck, Sparkles, Flame, Clock, Lock, Users, Zap } from "lucide-react";
 import heroMockup from "@/assets/hero-mockup.png";
+import billeteraComparaciones from "@/assets/billetera-comparaciones.png";
 import {
   Accordion,
   AccordionContent,
@@ -240,7 +241,7 @@ function Insight() {
   return (
     <section className="py-20 md:py-28 bg-foreground text-background">
       <div className="mx-auto max-w-3xl px-6">
-        <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-6" style={{ letterSpacing: "-0.025em", textWrap: "balance" }}>
+        <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-6 text-center" style={{ letterSpacing: "-0.025em", textWrap: "balance" }}>
           El problema no es tu salario. <span className="text-primary">Es el caos.</span>
         </h2>
         <div className="space-y-5 text-background/80 text-base md:text-lg leading-relaxed">
@@ -262,9 +263,17 @@ function Insight() {
               </li>
             ))}
           </ul>
-          <p className="pt-4 text-xl font-semibold text-background">
+          <p className="pt-4 text-xl font-semibold text-background text-center">
             Por eso necesitas algo diferente. Necesitas un sistema hecho para nuestra realidad.
           </p>
+          <div className="flex justify-center pt-6">
+            <img
+              src={billeteraComparaciones}
+              alt="Comparación: caos de bolsillo vs control total de tu dinero"
+              className="w-full max-w-sm rounded-2xl shadow-lg"
+              loading="lazy"
+            />
+          </div>
         </div>
       </div>
     </section>
