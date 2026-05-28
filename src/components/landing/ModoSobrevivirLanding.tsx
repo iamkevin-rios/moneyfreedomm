@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Check, X, ShieldCheck, Sparkles, Flame, Clock, Lock, Users, Zap } from "lucide-react";
 import heroMockup from "@/assets/hero-mockup.png";
+import billeteraComparaciones from "@/assets/billetera-comparaciones.png";
 import {
   Accordion,
   AccordionContent,
