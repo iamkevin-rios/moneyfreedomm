@@ -67,8 +67,10 @@ html {
 .font-body { font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; }
 
 @keyframes cta-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 61, 0, 0.45); }
-  50% { box-shadow: 0 0 0 14px rgba(255, 61, 0, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.5); }
+  50% { box-shadow: 0 0 0 14px rgba(76, 175, 80, 0); }
+}
+
 
 @keyframes fade-up {
   from {
