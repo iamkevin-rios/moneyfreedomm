@@ -138,19 +138,12 @@ function StickyBar() {
       className="fixed top-0 left-0 right-0 z-[9999] text-white"
       style={{ background: C.accent }}
     >
-      <div className="mx-auto max-w-6xl px-3 sm:px-5 py-2 flex items-center justify-between gap-3">
-        <p className="text-[12px] sm:text-sm font-medium leading-tight flex-1">
+      <div className="mx-auto max-w-6xl px-3 sm:px-5 py-2 flex items-center justify-center gap-3">
+        <p className="text-[13px] sm:text-sm font-medium leading-tight text-center">
           De <span className="line-through opacity-80">$65 USD</span> por apenas{" "}
           <span className="font-bold">$5 USD</span>
           <span className="hidden sm:inline opacity-90"> · (expira en breve)</span>
         </p>
-        <button
-          onClick={() => scrollToPrecio()}
-          className="flex-shrink-0 rounded-md bg-white px-3 py-1.5 text-[11px] sm:text-xs font-display font-semibold hover:scale-105 transition-transform"
-          style={{ color: C.accent }}
-        >
-          Quiero mi copia →
-        </button>
       </div>
     </div>
   );
@@ -171,18 +164,14 @@ function Hero() {
     >
       <div className="mx-auto max-w-4xl px-5 text-center">
         <h1
-          className="font-display font-black"
+          className="font-display font-bold"
           style={{
-            fontSize: "clamp(2.25rem, 6vw, 3.25rem)",
-            lineHeight: 1.05,
-            letterSpacing: "-0.02em",
+            fontSize: "clamp(1.5rem, 4.2vw, 2.25rem)",
+            lineHeight: 1.15,
+            letterSpacing: "-0.01em",
           }}
         >
-          Descubre cómo ahorrar dinero,
-          <br />
-          aunque ganes poco
-          <br />
-          y no te alcance nada
+          Descubre cómo ahorrar dinero, aunque ganes poco y no te alcance nada
         </h1>
 
         <p
