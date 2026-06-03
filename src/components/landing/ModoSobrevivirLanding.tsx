@@ -164,18 +164,14 @@ function Hero() {
     >
       <div className="mx-auto max-w-4xl px-5 text-center">
         <h1
-          className="font-display font-black"
+          className="font-display font-bold"
           style={{
-            fontSize: "clamp(2.25rem, 6vw, 3.25rem)",
-            lineHeight: 1.05,
-            letterSpacing: "-0.02em",
+            fontSize: "clamp(1.5rem, 4.2vw, 2.25rem)",
+            lineHeight: 1.15,
+            letterSpacing: "-0.01em",
           }}
         >
-          Descubre cómo ahorrar dinero,
-          <br />
-          aunque ganes poco
-          <br />
-          y no te alcance nada
+          Descubre cómo ahorrar dinero, aunque ganes poco y no te alcance nada
         </h1>
 
         <p
