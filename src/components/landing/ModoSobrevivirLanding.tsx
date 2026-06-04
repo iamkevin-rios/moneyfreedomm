@@ -83,7 +83,7 @@ function Cta({
     <a
       href={CHECKOUT_URL}
       onClick={scrollToPrecio}
-      className={`inline-flex items-center justify-center gap-2 rounded-lg font-display font-bold uppercase tracking-wider text-white px-8 py-4 text-base sm:text-[17px] transition-all duration-200 hover:scale-[1.03] text-center leading-tight ${
+      className={`inline-flex items-center justify-center gap-2 rounded-lg font-body font-semibold text-white px-8 py-4 text-base sm:text-[17px] transition-all duration-200 hover:scale-[1.03] text-center leading-tight tracking-normal ${
         full ? "w-full" : ""
       } ${pulse ? "animate-[cta-pulse_2s_ease-in-out_infinite]" : ""} ${className}`}
       style={{
