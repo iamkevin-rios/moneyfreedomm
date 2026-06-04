@@ -813,7 +813,7 @@ function Bonuses() {
         </div>
 
         <div className="mt-10 flex flex-col items-center gap-3">
-          <Cta>SÍ QUIERO TODO POR $5 USD</Cta>
+          <Cta>Sí, quiero todo por $5 USD</Cta>
           <p className="text-[13px] text-center" style={{ color: C.text }}>
             De $126 USD en valor total por apenas $5 USD
           </p>
