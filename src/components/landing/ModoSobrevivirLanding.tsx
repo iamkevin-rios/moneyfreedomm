@@ -228,7 +228,7 @@ function Hero() {
           </p>
 
           <div className="mt-6">
-            <Cta full>SÍ, QUIERO MI COPIA AHORA</Cta>
+            <Cta full>Sí, quiero mi copia ahora</Cta>
           </div>
 
           <p className="mt-4 text-[12px]" style={{ color: "rgba(255,255,255,0.70)" }}>
