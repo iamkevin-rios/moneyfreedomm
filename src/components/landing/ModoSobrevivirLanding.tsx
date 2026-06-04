@@ -83,7 +83,7 @@ function Cta({
     <a
       href={CHECKOUT_URL}
       onClick={scrollToPrecio}
-      className={`inline-flex items-center justify-center gap-2 rounded-lg font-display font-bold uppercase tracking-wider text-white px-8 py-4 text-base sm:text-[17px] transition-all duration-200 hover:scale-[1.03] text-center leading-tight ${
+      className={`inline-flex items-center justify-center gap-2 rounded-lg font-body font-semibold text-white px-8 py-4 text-base sm:text-[17px] transition-all duration-200 hover:scale-[1.03] text-center leading-tight tracking-normal ${
         full ? "w-full" : ""
       } ${pulse ? "animate-[cta-pulse_2s_ease-in-out_infinite]" : ""} ${className}`}
       style={{
@@ -214,12 +214,12 @@ function Hero() {
           <p className="text-[15px] line-through" style={{ color: "rgba(255,255,255,0.60)" }}>
             Precio normal: $65 USD
           </p>
-          <p className="mt-2 text-xs uppercase tracking-widest" style={{ color: "rgba(255,255,255,0.85)" }}>
-            HOY SOLO
+          <p className="mt-2 text-xs font-body font-semibold uppercase" style={{ color: "rgba(255,255,255,0.85)", letterSpacing: "2px" }}>
+            Hoy solo
           </p>
           <p
-            className="font-display font-black mt-1 text-white"
-            style={{ fontSize: "clamp(3rem, 11vw, 3.75rem)", lineHeight: 1 }}
+            className="font-display font-extrabold mt-1 text-white"
+            style={{ fontSize: "clamp(3rem, 11vw, 3.75rem)", lineHeight: 1, letterSpacing: "-0.02em" }}
           >
             $5 USD
           </p>
@@ -228,7 +228,7 @@ function Hero() {
           </p>
 
           <div className="mt-6">
-            <Cta full>SÍ, QUIERO MI COPIA AHORA</Cta>
+            <Cta full>Sí, quiero mi copia ahora</Cta>
           </div>
 
           <p className="mt-4 text-[12px]" style={{ color: "rgba(255,255,255,0.70)" }}>
@@ -813,7 +813,7 @@ function Bonuses() {
         </div>
 
         <div className="mt-10 flex flex-col items-center gap-3">
-          <Cta>SÍ QUIERO TODO POR $5 USD</Cta>
+          <Cta>Sí, quiero todo por $5 USD</Cta>
           <p className="text-[13px] text-center" style={{ color: C.text }}>
             De $126 USD en valor total por apenas $5 USD
           </p>
@@ -1015,8 +1015,8 @@ function Pricing() {
               $65 USD
             </p>
             <p
-              className="font-display font-black mt-1"
-              style={{ color: C.primary, fontSize: "clamp(3.5rem, 14vw, 4.5rem)", lineHeight: 1 }}
+              className="font-display font-extrabold mt-1"
+              style={{ color: C.primary, fontSize: "clamp(3.5rem, 14vw, 4.5rem)", lineHeight: 1, letterSpacing: "-0.02em" }}
             >
               $5 USD
             </p>
