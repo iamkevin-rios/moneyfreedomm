@@ -214,12 +214,12 @@ function Hero() {
           <p className="text-[15px] line-through" style={{ color: "rgba(255,255,255,0.60)" }}>
             Precio normal: $65 USD
           </p>
-          <p className="mt-2 text-xs uppercase tracking-widest" style={{ color: "rgba(255,255,255,0.85)" }}>
-            HOY SOLO
+          <p className="mt-2 text-xs font-body font-semibold uppercase" style={{ color: "rgba(255,255,255,0.85)", letterSpacing: "2px" }}>
+            Hoy solo
           </p>
           <p
-            className="font-display font-black mt-1 text-white"
-            style={{ fontSize: "clamp(3rem, 11vw, 3.75rem)", lineHeight: 1 }}
+            className="font-display font-extrabold mt-1 text-white"
+            style={{ fontSize: "clamp(3rem, 11vw, 3.75rem)", lineHeight: 1, letterSpacing: "-0.02em" }}
           >
             $5 USD
           </p>
