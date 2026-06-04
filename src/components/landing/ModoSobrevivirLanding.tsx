@@ -1015,8 +1015,8 @@ function Pricing() {
               $65 USD
             </p>
             <p
-              className="font-display font-black mt-1"
-              style={{ color: C.primary, fontSize: "clamp(3.5rem, 14vw, 4.5rem)", lineHeight: 1 }}
+              className="font-display font-extrabold mt-1"
+              style={{ color: C.primary, fontSize: "clamp(3.5rem, 14vw, 4.5rem)", lineHeight: 1, letterSpacing: "-0.02em" }}
             >
               $5 USD
             </p>
