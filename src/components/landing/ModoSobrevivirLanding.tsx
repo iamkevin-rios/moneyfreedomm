@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import heroMockup from "@/assets/hero-mockup.png";
 import billeteraComparaciones from "@/assets/billetera-comparaciones.png";
+import bono1Img from "@/assets/bono-1-comidas.webp";
+import bono2Img from "@/assets/bono-2-apps.webp";
+import bono3Img from "@/assets/bono-3-detox.webp";
 
 /* =========================================================================
    MODO SOBREVIVIR 2026 — Landing
@@ -676,6 +679,7 @@ function Bonuses() {
   const bonuses = [
     {
       n: "BONO #1",
+      img: bono1Img,
       t: '"Comidas Baratas Que Sí Llenan"',
       value: "$19 USD",
       intro: "La comida es el gasto que más se sale de control.",
@@ -687,6 +691,7 @@ function Bonuses() {
     },
     {
       n: "BONO #2",
+      img: bono2Img,
       t: '"Apps Gratis Que Te Salvan Dinero"',
       value: "$15 USD",
       intro: "Las apps que realmente funcionan en Latinoamérica:",
@@ -698,6 +703,7 @@ function Bonuses() {
     },
     {
       n: "BONO #3",
+      img: bono3Img,
       t: '"Modo Detox Financiero: 7 Días"',
       value: "$27 USD",
       intro: "Un reto de 7 días para resetear tu relación con el dinero.",
@@ -744,6 +750,15 @@ function Bonuses() {
               >
                 {b.n}
               </span>
+              <div className="mt-4 -mx-6 overflow-hidden" style={{ background: C.bonusSoft }}>
+                <img
+                  src={b.img}
+                  alt={b.t}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-44 md:h-48 object-cover"
+                />
+              </div>
               <h3 className="mt-4 font-display font-bold text-[17px]" style={{ color: C.text }}>
                 {b.t}
               </h3>
