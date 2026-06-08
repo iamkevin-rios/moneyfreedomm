@@ -750,6 +750,15 @@ function Bonuses() {
               >
                 {b.n}
               </span>
+              <div className="mt-4 -mx-6 overflow-hidden" style={{ background: C.bonusSoft }}>
+                <img
+                  src={b.img}
+                  alt={b.t}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-44 md:h-48 object-cover"
+                />
+              </div>
               <h3 className="mt-4 font-display font-bold text-[17px]" style={{ color: C.text }}>
                 {b.t}
               </h3>
