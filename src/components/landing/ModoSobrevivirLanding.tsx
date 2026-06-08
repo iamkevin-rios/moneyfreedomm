@@ -799,7 +799,7 @@ function Bonuses() {
           className="mt-10 mx-auto max-w-md rounded-2xl px-6 py-8 text-center"
           style={{ background: C.white, border: `1px solid ${C.border}`, boxShadow: "0 8px 30px rgba(0,0,0,0.06)" }}
         >
-          <p className="text-[15px] line-through" style={{ color: C.muted }}>
+          <p className="text-[15px] line-through" style={{ color: "#666" }}>
             Precio normal: $65 USD
           </p>
           <p className="mt-2 text-xs font-body font-semibold uppercase" style={{ color: C.text, letterSpacing: "2px" }}>
@@ -819,7 +819,7 @@ function Bonuses() {
             <Cta full>Sí, quiero mi copia ahora</Cta>
           </div>
 
-          <p className="mt-4 text-[12px]" style={{ color: C.muted }}>
+          <p className="mt-4 text-[12px]" style={{ color: "#666" }}>
             Acceso inmediato · Pago seguro · Garantía 7 días sin preguntas
           </p>
 
