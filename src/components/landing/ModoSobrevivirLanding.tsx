@@ -793,11 +793,46 @@ function Bonuses() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center gap-3">
-          <Cta>Sí, quiero todo por $5 USD</Cta>
-          <p className="text-[13px] text-center" style={{ color: C.text }}>
-            De $126 USD en valor total por apenas $5 USD
+        {/* Precio + CTA combinado */}
+        <div
+          id="precio-hero"
+          className="mt-10 mx-auto max-w-md rounded-2xl px-6 py-8 text-center"
+          style={{ background: C.white, border: `1px solid ${C.border}`, boxShadow: "0 8px 30px rgba(0,0,0,0.06)" }}
+        >
+          <p className="text-[15px] line-through" style={{ color: C.muted }}>
+            Precio normal: $65 USD
           </p>
+          <p className="mt-2 text-xs font-body font-semibold uppercase" style={{ color: C.text, letterSpacing: "2px" }}>
+            Hoy solo
+          </p>
+          <p
+            className="font-display font-extrabold mt-1"
+            style={{ color: C.primary, fontSize: "clamp(3rem, 11vw, 3.75rem)", lineHeight: 1, letterSpacing: "-0.02em" }}
+          >
+            $5 USD
+          </p>
+          <p className="mt-3 text-sm" style={{ color: C.text }}>
+            Menos de lo que cuesta un café con leche
+          </p>
+
+          <div className="mt-6">
+            <Cta full>Sí, quiero mi copia ahora</Cta>
+          </div>
+
+          <p className="mt-4 text-[12px]" style={{ color: C.muted }}>
+            Acceso inmediato · Pago seguro · Garantía 7 días sin preguntas
+          </p>
+
+          <div
+            className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px]"
+            style={{ color: C.text }}
+          >
+            <span>+2,847 personas satisfechas</span>
+            <span className="opacity-40">|</span>
+            <span>Garantía 7 días</span>
+            <span className="opacity-40">|</span>
+            <span>Acceso inmediato</span>
+          </div>
         </div>
       </Reveal>
     </section>
