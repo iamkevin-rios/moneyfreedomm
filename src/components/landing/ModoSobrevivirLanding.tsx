@@ -208,46 +208,9 @@ function Hero() {
           ))}
         </ul>
 
-        {/* Precio */}
-        <div
-          id="precio-hero"
-          className="mt-12 mx-auto max-w-md rounded-2xl px-6 py-8"
-          style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.18)" }}
-        >
-          <p className="text-[15px] line-through" style={{ color: "rgba(255,255,255,0.60)" }}>
-            Precio normal: $65 USD
-          </p>
-          <p className="mt-2 text-xs font-body font-semibold uppercase" style={{ color: "rgba(255,255,255,0.85)", letterSpacing: "2px" }}>
-            Hoy solo
-          </p>
-          <p
-            className="font-display font-extrabold mt-1 text-white"
-            style={{ fontSize: "clamp(3rem, 11vw, 3.75rem)", lineHeight: 1, letterSpacing: "-0.02em" }}
-          >
-            $5 USD
-          </p>
-          <p className="mt-3 text-sm" style={{ color: "rgba(255,255,255,0.75)" }}>
-            Menos de lo que cuesta un café con leche
-          </p>
-
-          <div className="mt-6">
-            <Cta full>Sí, quiero mi copia ahora</Cta>
-          </div>
-
-          <p className="mt-4 text-[12px]" style={{ color: "rgba(255,255,255,0.70)" }}>
-            Acceso inmediato · Pago seguro · Garantía 7 días sin preguntas
-          </p>
-        </div>
-
-        <div
-          className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px] sm:text-sm"
-          style={{ color: "rgba(255,255,255,0.80)" }}
-        >
-          <span>+2,847 personas satisfechas</span>
-          <span className="opacity-40">|</span>
-          <span>Garantía 7 días</span>
-          <span className="opacity-40">|</span>
-          <span>Acceso inmediato</span>
+        {/* CTA principal */}
+        <div className="mt-12 mx-auto max-w-md">
+          <Cta full>Sí, quiero mi copia ahora</Cta>
         </div>
       </div>
     </section>
@@ -830,11 +793,46 @@ function Bonuses() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center gap-3">
-          <Cta>Sí, quiero todo por $5 USD</Cta>
-          <p className="text-[13px] text-center" style={{ color: C.text }}>
-            De $126 USD en valor total por apenas $5 USD
+        {/* Precio + CTA combinado */}
+        <div
+          id="precio-hero"
+          className="mt-10 mx-auto max-w-md rounded-2xl px-6 py-8 text-center"
+          style={{ background: C.white, border: `1px solid ${C.border}`, boxShadow: "0 8px 30px rgba(0,0,0,0.06)" }}
+        >
+          <p className="text-[15px] line-through" style={{ color: "#666" }}>
+            Precio normal: $65 USD
           </p>
+          <p className="mt-2 text-xs font-body font-semibold uppercase" style={{ color: C.text, letterSpacing: "2px" }}>
+            Hoy solo
+          </p>
+          <p
+            className="font-display font-extrabold mt-1"
+            style={{ color: C.primary, fontSize: "clamp(3rem, 11vw, 3.75rem)", lineHeight: 1, letterSpacing: "-0.02em" }}
+          >
+            $5 USD
+          </p>
+          <p className="mt-3 text-sm" style={{ color: C.text }}>
+            Menos de lo que cuesta un café con leche
+          </p>
+
+          <div className="mt-6">
+            <Cta full>Sí, quiero mi copia ahora</Cta>
+          </div>
+
+          <p className="mt-4 text-[12px]" style={{ color: "#666" }}>
+            Acceso inmediato · Pago seguro · Garantía 7 días sin preguntas
+          </p>
+
+          <div
+            className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px]"
+            style={{ color: C.text }}
+          >
+            <span>+2,847 personas satisfechas</span>
+            <span className="opacity-40">|</span>
+            <span>Garantía 7 días</span>
+            <span className="opacity-40">|</span>
+            <span>Acceso inmediato</span>
+          </div>
         </div>
       </Reveal>
     </section>
