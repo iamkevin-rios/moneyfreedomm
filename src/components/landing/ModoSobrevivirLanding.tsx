@@ -679,6 +679,7 @@ function Bonuses() {
   const bonuses = [
     {
       n: "BONO #1",
+      img: bono1Img,
       t: '"Comidas Baratas Que Sí Llenan"',
       value: "$19 USD",
       intro: "La comida es el gasto que más se sale de control.",
@@ -690,6 +691,7 @@ function Bonuses() {
     },
     {
       n: "BONO #2",
+      img: bono2Img,
       t: '"Apps Gratis Que Te Salvan Dinero"',
       value: "$15 USD",
       intro: "Las apps que realmente funcionan en Latinoamérica:",
@@ -701,6 +703,7 @@ function Bonuses() {
     },
     {
       n: "BONO #3",
+      img: bono3Img,
       t: '"Modo Detox Financiero: 7 Días"',
       value: "$27 USD",
       intro: "Un reto de 7 días para resetear tu relación con el dinero.",
