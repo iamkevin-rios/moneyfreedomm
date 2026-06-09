@@ -32,6 +32,22 @@ function scrollToPrecio(e?: React.MouseEvent) {
   if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+function FloatingMobileCta() {
+  return (
+    <a
+      href={CHECKOUT_URL}
+      className="fixed bottom-4 left-4 right-4 z-50 md:hidden inline-flex items-center justify-center gap-2 rounded-xl font-body font-bold text-white px-6 py-3.5 text-base shadow-lg animate-[cta-pulse_2s_ease-in-out_infinite]"
+      style={{
+        background: C.secondary,
+        boxShadow: "0 4px 20px rgba(76,175,80,0.4)",
+      }}
+    >
+      <span>Ir al checkout</span>
+      <span aria-hidden>→</span>
+    </a>
+  );
+}
+
 function useReveal<T extends HTMLElement>() {
   const ref = useRef<T>(null);
   const [v, setV] = useState(false);
