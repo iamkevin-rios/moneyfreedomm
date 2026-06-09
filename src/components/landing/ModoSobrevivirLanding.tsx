@@ -88,7 +88,6 @@ function Cta({
     <a
       href={anchor ? "#precio-hero" : CHECKOUT_URL}
       onClick={anchor ? scrollToPrecio : undefined}
-      target={anchor ? undefined : "_blank"}
       rel={anchor ? undefined : "noopener noreferrer"}
       className={`inline-flex items-center justify-center gap-2 rounded-lg font-body font-semibold text-white px-8 py-4 text-base sm:text-[17px] transition-all duration-200 hover:scale-[1.03] text-center leading-tight tracking-normal ${
         full ? "w-full" : ""
