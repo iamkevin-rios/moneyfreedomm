@@ -12,7 +12,7 @@ import bono3Img from "@/assets/bono-3-detox.webp";
    Texto #212121 · Acento #E53935 · Bonos suave #E8F5E9
    ========================================================================= */
 
-const CHECKOUT_URL = "#"; // TODO: link de compra real
+const CHECKOUT_URL = "https://pay.hotmart.com/I106177202G?checkoutMode=10";
 
 const C = {
   primary: "#2196F3",
