@@ -1212,7 +1212,7 @@ function FinalCta() {
         </p>
 
         <div className="mt-8 flex flex-col items-center gap-3">
-          <Cta pulse>Quiero acceso inmediato · $5 USD</Cta>
+          <Cta pulse anchor>Quiero acceso inmediato · $5 USD</Cta>
           <p className="text-[13px]" style={{ color: "rgba(255,255,255,0.70)" }}>
             Acceso inmediato · Garantía 7 días sin preguntas · Solo $5 USD
           </p>
