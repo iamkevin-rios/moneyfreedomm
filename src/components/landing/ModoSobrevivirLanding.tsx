@@ -149,6 +149,7 @@ export function ModoSobrevivirLanding() {
       <Guarantee />
       <FinalCta />
       <Footer />
+      <FloatingMobileCta />
     </div>
   );
 }
