@@ -178,7 +178,7 @@ function Hero() {
             letterSpacing: "-0.01em",
           }}
         >
-          Mira Cómo Ahorrar Dinero, Aunque Ganes Poco y No te Alcance Nada
+          El Método que Usan las Personas con Sueldo Mínimo en Perú para Ahorrar Dinero Todos los Meses sin Necesidad de Ganar más.
         </h1>
 
         <p
