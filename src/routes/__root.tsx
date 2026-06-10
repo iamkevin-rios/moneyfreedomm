@@ -32,11 +32,46 @@ export const Route = createRootRoute({
   component: RootComponent,
 });
 
+const FB_PIXEL_ID = "1379839806566145";
+
+const fbPixelScript = `!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '${FB_PIXEL_ID}');
+fbq('track', 'PageView');
+
+// Time-on-page tracking
+(function(){
+  var start = Date.now();
+  var marks = {15:false, 30:false, 60:false, 120:false, 300:false};
+  function check(){
+    var s = Math.floor((Date.now()-start)/1000);
+    Object.keys(marks).forEach(function(k){
+      if(!marks[k] && s >= parseInt(k)){
+        marks[k] = true;
+        if(window.fbq) fbq('trackCustom', 'TimeOnPage', {seconds: parseInt(k)});
+      }
+    });
+  }
+  setInterval(check, 5000);
+})();`;
+
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <head>
         <HeadContent />
+        <script dangerouslySetInnerHTML={{ __html: fbPixelScript }} />
+        <noscript
+          dangerouslySetInnerHTML={{
+            __html: `<img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=${FB_PIXEL_ID}&ev=PageView&noscript=1" />`,
+          }}
+        />
       </head>
       <body>
         {children}
