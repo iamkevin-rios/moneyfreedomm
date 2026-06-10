@@ -214,7 +214,7 @@ function Hero() {
 
         {/* CTA principal */}
         <div className="mt-12 mx-auto max-w-md">
-          <Cta full anchor>Sí, quiero mi copia ahora</Cta>
+          <Cta full anchor>Sí, quiero ahorrar todos los meses</Cta>
         </div>
       </div>
     </section>
