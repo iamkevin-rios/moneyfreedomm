@@ -85,10 +85,24 @@ function Cta({
   anchor?: boolean;
   className?: string;
 }) {
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const label = typeof children === "string" ? children : "CTA";
+    if (typeof window !== "undefined" && (window as any).fbq) {
+      (window as any).fbq("track", "Lead", { content_name: label });
+      if (!anchor) {
+        (window as any).fbq("track", "InitiateCheckout", {
+          content_name: label,
+          value: 5,
+          currency: "USD",
+        });
+      }
+    }
+    if (anchor) scrollToPrecio(e);
+  };
   return (
     <a
       href={anchor ? "#precio-hero" : CHECKOUT_URL}
-      onClick={anchor ? scrollToPrecio : undefined}
+      onClick={handleClick}
       rel={anchor ? undefined : "noopener noreferrer"}
       className={`inline-flex items-center justify-center gap-2 rounded-lg font-body font-semibold text-white px-8 py-4 text-base sm:text-[17px] transition-all duration-200 hover:scale-[1.03] text-center leading-tight tracking-normal ${
         full ? "w-full" : ""
