@@ -178,7 +178,7 @@ function Hero() {
             letterSpacing: "-0.01em",
           }}
         >
-          Descubre cómo ahorrar dinero, aunque ganes poco y no te alcance nada
+          Mira Cómo Ahorrar Dinero, Aunque Ganes Poco y No te Alcance Nada
         </h1>
 
         <p
