@@ -4,6 +4,11 @@ import billeteraComparaciones from "@/assets/billetera-comparaciones.png";
 import bono1Img from "@/assets/bono-1-comidas.webp";
 import bono2Img from "@/assets/bono-2-apps.webp";
 import bono3Img from "@/assets/bono-3-detox.webp";
+import testimonialAna from "@/assets/testimonial-ana.webp.asset.json";
+import testimonialCarlos from "@/assets/testimonial-carlos.webp.asset.json";
+import testimonialMariaJose from "@/assets/testimonial-maria-jose.webp.asset.json";
+import testimonialRoberto from "@/assets/testimonial-roberto.webp.asset.json";
+import testimonialFernanda from "@/assets/testimonial-fernanda.webp.asset.json";
 
 /* =========================================================================
    MODO SOBREVIVIR 2026 — Landing
