@@ -71,6 +71,20 @@ html {
   50% { box-shadow: 0 0 0 14px rgba(76, 175, 80, 0); }
 }
 
+@keyframes cta-attention {
+  0%, 100% { transform: scale(1) translate3d(0, 0, 0); }
+  10% { transform: scale(1.05) translate3d(-1px, 0, 0); }
+  12% { transform: scale(1.06) translate3d(2px, 0, 0) rotate(0.5deg); }
+  14% { transform: scale(1.05) translate3d(-2px, 0, 0) rotate(-0.5deg); }
+  16% { transform: scale(1.06) translate3d(1px, 0, 0); }
+  18% { transform: scale(1.05) translate3d(-1px, 0, 0); }
+  20% { transform: scale(1) translate3d(0, 0, 0); }
+  40% { transform: scale(1.03); }
+  42% { transform: scale(1.04); }
+  44% { transform: scale(1.03); }
+  46% { transform: scale(1); }
+}
+
 
 @keyframes fade-up {
   from {
