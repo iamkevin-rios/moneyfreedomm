@@ -489,6 +489,9 @@ function Positioning() {
             </li>
           ))}
         </ul>
+        <div className="mt-12 mx-auto max-w-md">
+          <Cta full>Sí, quiero ahorrar todos los meses</Cta>
+        </div>
       </Reveal>
     </section>
   );
