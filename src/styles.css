@@ -61,6 +61,7 @@ html {
   --animate-carousel-scroll: carousel-scroll 30s linear infinite;
   --animate-cta-shake: cta-shake 2.6s ease-in-out infinite;
   --animate-cta-pulse: cta-pulse 2s ease-in-out infinite;
+  --animate-cta-attention: cta-attention 3s ease-in-out infinite;
 }
 
 .font-display { font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.01em; }
@@ -69,6 +70,20 @@ html {
 @keyframes cta-pulse {
   0%, 100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.5); }
   50% { box-shadow: 0 0 0 14px rgba(76, 175, 80, 0); }
+}
+
+@keyframes cta-attention {
+  0%, 100% { transform: scale(1) translate3d(0, 0, 0); }
+  10% { transform: scale(1.05) translate3d(-1px, 0, 0); }
+  12% { transform: scale(1.06) translate3d(2px, 0, 0) rotate(0.5deg); }
+  14% { transform: scale(1.05) translate3d(-2px, 0, 0) rotate(-0.5deg); }
+  16% { transform: scale(1.06) translate3d(1px, 0, 0); }
+  18% { transform: scale(1.05) translate3d(-1px, 0, 0); }
+  20% { transform: scale(1) translate3d(0, 0, 0); }
+  40% { transform: scale(1.03); }
+  42% { transform: scale(1.04); }
+  44% { transform: scale(1.03); }
+  46% { transform: scale(1); }
 }
 
 
