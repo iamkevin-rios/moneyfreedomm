@@ -109,12 +109,15 @@ function Cta({
       href={anchor ? "#precio-hero" : CHECKOUT_URL}
       onClick={handleClick}
       rel={anchor ? undefined : "noopener noreferrer"}
-      className={`inline-flex items-center justify-center gap-2 rounded-lg font-body font-semibold text-white px-8 py-4 text-base sm:text-[17px] transition-all duration-200 hover:scale-[1.03] text-center leading-tight tracking-normal animate-[cta-attention_3s_ease-in-out_infinite] ${
+      className={`inline-flex items-center justify-center gap-2 rounded-lg font-body font-semibold text-white px-8 py-4 text-base sm:text-[17px] transition-all duration-200 hover:scale-[1.03] text-center leading-tight tracking-normal ${
         full ? "w-full" : ""
-      } ${pulse ? "animate-[cta-pulse_2s_ease-in-out_infinite]" : ""} ${className}`}
+      } ${className}`}
       style={{
         background: C.secondary,
         boxShadow: "0 6px 18px rgba(76,175,80,0.30)",
+        animation: pulse
+          ? "cta-attention 3s ease-in-out infinite, cta-pulse 2s ease-in-out infinite"
+          : "cta-attention 3s ease-in-out infinite",
       }}
       onMouseEnter={(e) =>
         (e.currentTarget.style.boxShadow = "0 8px 24px rgba(229,57,53,0.35)")
