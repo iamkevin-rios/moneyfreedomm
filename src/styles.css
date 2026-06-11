@@ -61,6 +61,7 @@ html {
   --animate-carousel-scroll: carousel-scroll 30s linear infinite;
   --animate-cta-shake: cta-shake 2.6s ease-in-out infinite;
   --animate-cta-pulse: cta-pulse 2s ease-in-out infinite;
+  --animate-cta-attention: cta-attention 3s ease-in-out infinite;
 }
 
 .font-display { font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.01em; }
