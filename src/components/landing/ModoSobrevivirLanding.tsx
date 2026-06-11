@@ -866,22 +866,27 @@ function Testimonials() {
     {
       q: '"Pensé que era otro PDF más, pero las herramientas de Google Sheets me cambiaron la vida. Por primera vez en 3 años veo claramente adónde va mi dinero. Llevo 23 días sin compras impulsivas y ahorré $180 este mes."',
       a: "Ana M., 31 años",
+      img: testimonialAna.url,
     },
     {
       q: '"Lo que más me gustó es que no me prohíbe nada. Sigo saliendo con amigos, pero ahora sé cuándo puedo y cuándo no. El módulo de ansiedad financiera me cambió: antes sufría cada vez que veía mi cuenta, hoy la reviso sin miedo."',
       a: "Carlos R., 28 años",
+      img: testimonialCarlos.url,
     },
     {
       q: '"Trabajo en finanzas y mi dinero personal era un desastre — la ironía total. El sistema es súper visual y práctico. En 3 semanas organicé todo y ya tengo mi primer fondo de emergencia de $300."',
       a: "María José, 35 años",
+      img: testimonialMariaJose.url,
     },
     {
       q: '"El bonus de apps me ahorró como $50 el primer mes. Y el detox financiero lo hice con mi novia, fue divertido y nos ayudó a los dos. Nada de teoría que no sirve, puro contenido real."',
       a: "Roberto P., 29 años",
+      img: testimonialRoberto.url,
     },
     {
       q: '"Honestamente pensé que con mi sueldo de profesora no iba a poder ahorrar nada. Los micro-retos funcionan increíble. El de $1 diario parece tonto pero en 2 meses ya tengo $78 guardados sin sentirlo."',
       a: "Fernanda L., 26 años",
+      img: testimonialFernanda.url,
     },
   ];
   return (
@@ -898,25 +903,40 @@ function Testimonials() {
           {ts.map((t) => (
             <div
               key={t.a}
-              className="rounded-xl p-6"
+              className="rounded-xl p-6 flex flex-col"
               style={{
                 background: C.white,
                 borderTop: `3px solid ${C.secondary}`,
                 boxShadow: "0 2px 12px rgba(76,175,80,0.12)",
               }}
             >
-              <div className="text-lg" style={{ color: C.accent, letterSpacing: 1 }}>
-                ★★★★★
+              <div className="flex items-center gap-3">
+                <img
+                  src={t.img}
+                  alt={`Foto de ${t.a}`}
+                  width={56}
+                  height={56}
+                  loading="lazy"
+                  decoding="async"
+                  className="rounded-full object-cover"
+                  style={{ width: 56, height: 56, border: `2px solid ${C.secondary}` }}
+                />
+                <div>
+                  <p className="font-display font-semibold text-sm" style={{ color: C.text }}>
+                    {t.a}
+                  </p>
+                  <div className="text-base" style={{ color: C.accent, letterSpacing: 1 }}>
+                    ★★★★★
+                  </div>
+                </div>
               </div>
-              <p className="mt-3 text-[14px] leading-relaxed" style={{ color: C.text }}>
+              <p className="mt-4 text-[14px] leading-relaxed" style={{ color: C.text }}>
                 {t.q}
-              </p>
-              <p className="mt-4 font-display font-semibold text-sm" style={{ color: C.text }}>
-                — {t.a}
               </p>
             </div>
           ))}
         </div>
+
 
         <div className="mt-10 flex flex-col items-center gap-3">
           <Cta>Quiero resultados como estos</Cta>
