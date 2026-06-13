@@ -149,8 +149,8 @@ export function ModoSobrevivirLanding() {
       <Positioning />
       <ThreeSteps />
       <Modules />
-      <Bonuses />
       <Testimonials />
+      <Bonuses />
       <Faq />
       <Pricing />
       <Guarantee />
