@@ -204,8 +204,12 @@ function Hero() {
         </h1>
 
         <p
-          className="mx-auto mt-6 max-w-xl text-[17px] sm:text-lg leading-relaxed"
-          style={{ color: "rgba(255,255,255,0.85)" }}
+          className="mx-auto mt-6 max-w-xl text-[17px] sm:text-lg leading-relaxed italic font-medium px-4 py-2.5 rounded-lg"
+          style={{ 
+            color: "rgba(255,255,255,0.95)",
+            background: "rgba(255,255,255,0.08)",
+            border: "1px solid rgba(255,255,255,0.15)"
+          }}
         >
           Un método simple para organizar lo que ganas, controlar en qué lo gastas y
           empezar a ahorrar sin necesitar ganar más.
