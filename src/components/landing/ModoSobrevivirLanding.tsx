@@ -193,14 +193,14 @@ function Hero() {
     >
       <div className="mx-auto max-w-4xl px-5 text-center">
         <h1
-          className="font-display font-bold"
+          className="font-display font-bold whitespace-pre-line"
           style={{
             fontSize: "clamp(1.5rem, 4.2vw, 2.25rem)",
             lineHeight: 1.15,
             letterSpacing: "-0.01em",
           }}
         >
-          El Método que Usan las Personas con Sueldo Mínimo en Perú para Ahorrar Dinero Todos los Meses sin Necesidad de Ganar más.
+          Deja de preocuparte por hacia dónde va tu dinero{"\n"}y aprende a controlarlo aunque ganes poco
         </h1>
 
         <p
