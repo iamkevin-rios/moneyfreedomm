@@ -116,15 +116,13 @@ function Cta({
 }) {
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     const label = typeof children === "string" ? children : "CTA";
-    if (typeof window !== "undefined" && (window as any).fbq) {
-      (window as any).fbq("track", "Lead", { content_name: label });
-      if (!anchor) {
-        (window as any).fbq("track", "InitiateCheckout", {
-          content_name: label,
-          value: 5,
-          currency: "USD",
-        });
-      }
+    trackPixel("Lead", { content_name: label });
+    if (!anchor) {
+      trackPixel("InitiateCheckout", {
+        content_name: label,
+        value: 5,
+        currency: "USD",
+      });
     }
     if (anchor) scrollToPrecio(e);
   };
@@ -142,6 +140,7 @@ function Cta({
     </a>
   );
 }
+
 
 /* =========================== LANDING =========================== */
 export function ModoSobrevivirLanding() {
