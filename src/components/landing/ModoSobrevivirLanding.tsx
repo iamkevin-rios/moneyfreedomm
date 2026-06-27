@@ -211,15 +211,6 @@ function Hero() {
       style={{ background: `linear-gradient(180deg, ${C.blue} 0%, ${C.blueDark} 100%)`, color: C.white }}
     >
       <div className="mx-auto max-w-4xl px-5 text-center">
-        <div
-          className="inline-block rounded-full px-4 py-1.5 mb-6 text-[12px] sm:text-[13px] font-ms-body font-semibold"
-          style={{ background: "rgba(255,255,255,0.14)", border: "1px solid rgba(255,255,255,0.25)" }}
-        >
-          De <span className="line-through opacity-70">$65 USD</span> por apenas{" "}
-          <span className="font-ms-num font-bold" style={{ color: C.gold }}>$5 USD</span>
-          <span className="opacity-80"> · (expira en breve)</span>
-        </div>
-
         <h1
           className="font-ms-head font-extrabold"
           style={{
