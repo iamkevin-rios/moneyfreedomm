@@ -14,6 +14,11 @@ import testimonialRoberto from "@/assets/testimonial-roberto.webp.asset.json";
 import testimonialFernanda from "@/assets/testimonial-fernanda.webp.asset.json";
 import garantiaBadgesAsset from "@/assets/garantia-badges-nuevo.webp.asset.json";
 const garantiaBadges = garantiaBadgesAsset.url;
+import logoRespaldo1 from "@/assets/logo-respaldo-1.webp.asset.json";
+import logoRespaldo2 from "@/assets/logo-respaldo-2.webp.asset.json";
+import logoRespaldo3 from "@/assets/logo-respaldo-3.webp.asset.json";
+import logoRespaldo4 from "@/assets/logo-respaldo-4.webp.asset.json";
+const RESPALDO_LOGOS = [logoRespaldo1.url, logoRespaldo2.url, logoRespaldo3.url, logoRespaldo4.url];
 
 /* =========================================================================
    ROMPE EL CICLO DE QUEDARTE SIN DINERO — Landing v3
