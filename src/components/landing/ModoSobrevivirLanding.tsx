@@ -107,22 +107,19 @@ function Cta({
   children,
   full = false,
   anchor = false,
+  lead = false,
   className = "",
 }: {
   children: ReactNode;
   full?: boolean;
   anchor?: boolean;
+  lead?: boolean;
   className?: string;
 }) {
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     const label = typeof children === "string" ? children : "CTA";
-    trackPixel("Lead", { content_name: label });
-    if (!anchor) {
-      trackPixel("InitiateCheckout", {
-        content_name: label,
-        value: 5,
-        currency: "USD",
-      });
+    if (lead) {
+      trackPixel("Lead", { content_name: label });
     }
     if (anchor) scrollToPrecio(e);
   };
@@ -140,6 +137,7 @@ function Cta({
     </a>
   );
 }
+
 
 
 /* =========================== LANDING =========================== */
