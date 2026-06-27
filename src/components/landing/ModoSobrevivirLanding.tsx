@@ -144,6 +144,30 @@ function Cta({
 
 /* =========================== LANDING =========================== */
 export function ModoSobrevivirLanding() {
+  useEffect(() => {
+    trackPixel("ViewContent", {
+      content_name: "Landing ROMPE EL CICLO DE QUEDARTE SIN DINERO",
+      content_category: "ebook",
+      value: 5,
+      currency: "USD",
+    });
+
+    const marks = { 25: false, 50: false, 75: false, 100: false };
+    const onScroll = () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      if (h <= 0) return;
+      const pct = Math.round((window.scrollY / h) * 100);
+      (Object.keys(marks) as unknown as number[]).forEach((k) => {
+        if (!marks[k as keyof typeof marks] && pct >= k) {
+          marks[k as keyof typeof marks] = true;
+          trackPixelCustom("ScrollDepth", { percent: k });
+        }
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
     <div
       className="min-h-screen font-ms-body overflow-x-hidden"
@@ -171,6 +195,7 @@ export function ModoSobrevivirLanding() {
     </div>
   );
 }
+
 
 /* =========================== 1. URGENCY BAR (rotating) =========================== */
 function UrgencyBar() {
