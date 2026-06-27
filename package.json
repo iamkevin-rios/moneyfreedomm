@@ -82,5 +82,17 @@
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.56.1",
     "vite": "^7.3.1"
+  },
+  "overrides": {
+    "lodash": "^4.17.21",
+    "undici": "^7.28.0",
+    "ws": "^8.21.0",
+    "postcss": "^8.5.8"
+  },
+  "resolutions": {
+    "lodash": "^4.17.21",
+    "undici": "^7.28.0",
+    "ws": "^8.21.0",
+    "postcss": "^8.5.8"
   }
 }
