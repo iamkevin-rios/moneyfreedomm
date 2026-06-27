@@ -520,7 +520,7 @@ function Positioning() {
           ))}
         </ul>
         <div className="mt-12 mx-auto max-w-md">
-          <Cta full>Sí, quiero ahorrar todos los meses</Cta>
+          <Cta full anchor>Sí, quiero ahorrar todos los meses</Cta>
         </div>
       </Reveal>
     </section>
@@ -732,7 +732,7 @@ function Testimonials() {
       </div>
 
       <div className="mx-auto max-w-md px-6 mt-12 flex flex-col items-center gap-3">
-        <Cta full>Quiero resultados como estos</Cta>
+        <Cta full anchor>Quiero resultados como estos</Cta>
         <p className="text-[13px] text-center">
           Únete a más de 2,847 personas que ya recuperaron el control de su dinero.
         </p>
@@ -897,7 +897,7 @@ function Pricing() {
           </div>
 
           <div className="mt-7">
-            <Cta full>Sí, quiero mi copia ahora</Cta>
+            <Cta full>Sí, quiero mi copia ahora por $5 USD</Cta>
           </div>
 
           <p className="mt-4 text-center text-[12.5px]" style={{ color: "rgba(255,255,255,0.78)" }}>
@@ -1018,7 +1018,7 @@ function Investment() {
           </div>
 
           <div className="mt-8">
-            <Cta full>Acceso inmediato por $5 USD</Cta>
+            <Cta full anchor>Acceso inmediato por $5 USD</Cta>
             <p className="mt-3 text-[13px]">Pago único · Garantía 7 días · Acceso de por vida</p>
           </div>
 
@@ -1160,7 +1160,7 @@ function FinalCta() {
         </p>
 
         <div className="mt-8 mx-auto max-w-md flex flex-col items-center gap-3">
-          <Cta full>Quiero acceso inmediato · $5 USD</Cta>
+          <Cta full anchor>Quiero acceso inmediato · $5 USD</Cta>
           <p className="text-[13px]" style={{ color: "rgba(255,255,255,0.78)" }}>
             Acceso inmediato · Garantía 7 días sin preguntas · Solo $5 USD
           </p>
