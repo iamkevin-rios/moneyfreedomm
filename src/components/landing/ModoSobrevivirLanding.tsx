@@ -318,7 +318,7 @@ function Hero() {
 
         {/* CTA */}
         <div className="mt-6">
-          <Cta full anchor>Quiero entrar ahora mismo</Cta>
+          <Cta full anchor lead>Quiero entrar ahora mismo</Cta>
         </div>
 
         <p className="mt-3 text-[12px]" style={{ color: "#666" }}>
