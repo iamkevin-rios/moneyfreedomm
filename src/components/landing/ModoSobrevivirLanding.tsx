@@ -732,7 +732,7 @@ function Testimonials() {
       </div>
 
       <div className="mx-auto max-w-md px-6 mt-12 flex flex-col items-center gap-3">
-        <Cta full>Quiero resultados como estos</Cta>
+        <Cta full anchor>Quiero resultados como estos</Cta>
         <p className="text-[13px] text-center">
           Únete a más de 2,847 personas que ya recuperaron el control de su dinero.
         </p>
