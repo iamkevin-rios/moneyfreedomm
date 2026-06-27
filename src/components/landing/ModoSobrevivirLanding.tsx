@@ -129,8 +129,6 @@ export function ModoSobrevivirLanding() {
       className="min-h-screen font-ms-body overflow-x-hidden"
       style={{ background: C.bg, color: C.text }}
     >
-      <UrgencyBar />
-      <div className="h-10" aria-hidden />
       <Hero />
       <Pain />
       <Stats />
@@ -150,6 +148,7 @@ export function ModoSobrevivirLanding() {
     </div>
   );
 }
+
 
 /* =========================== 1. URGENCY BAR (marquee) =========================== */
 function UrgencyBar() {
