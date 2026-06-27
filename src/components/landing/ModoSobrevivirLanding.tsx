@@ -897,7 +897,7 @@ function Pricing() {
           </div>
 
           <div className="mt-7">
-            <Cta full>Sí, quiero mi copia ahora</Cta>
+            <Cta full>Sí, quiero mi copia ahora por $5 USD</Cta>
           </div>
 
           <p className="mt-4 text-center text-[12.5px]" style={{ color: "rgba(255,255,255,0.78)" }}>
