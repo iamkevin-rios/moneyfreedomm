@@ -14,6 +14,11 @@ import testimonialRoberto from "@/assets/testimonial-roberto.webp.asset.json";
 import testimonialFernanda from "@/assets/testimonial-fernanda.webp.asset.json";
 import garantiaBadgesAsset from "@/assets/garantia-badges-nuevo.webp.asset.json";
 const garantiaBadges = garantiaBadgesAsset.url;
+import logoRespaldo1 from "@/assets/logo-respaldo-1.webp.asset.json";
+import logoRespaldo2 from "@/assets/logo-respaldo-2.webp.asset.json";
+import logoRespaldo3 from "@/assets/logo-respaldo-3.webp.asset.json";
+import logoRespaldo4 from "@/assets/logo-respaldo-4.webp.asset.json";
+const RESPALDO_LOGOS = [logoRespaldo1.url, logoRespaldo2.url, logoRespaldo3.url, logoRespaldo4.url];
 
 /* =========================================================================
    ROMPE EL CICLO DE QUEDARTE SIN DINERO — Landing v3
@@ -137,6 +142,7 @@ export function ModoSobrevivirLanding() {
       <UrgencyBar />
       <div className="h-10" aria-hidden />
       <Hero />
+      <TrustLogos />
       <Pain />
       <Stats />
       <Agitation />
@@ -285,6 +291,34 @@ function Hero() {
         <p className="mt-3 text-[12px]" style={{ color: "#666" }}>
           ⭐ +2,847 personas · 🔒 Pago 100% seguro
         </p>
+      </div>
+    </section>
+  );
+}
+
+/* =========================== 2.5 TRUST LOGOS MARQUEE =========================== */
+function TrustLogos() {
+  const items = [...RESPALDO_LOGOS, ...RESPALDO_LOGOS, ...RESPALDO_LOGOS];
+  return (
+    <section className="py-10 md:py-14" style={{ background: C.bg }}>
+      <p
+        className="text-center font-ms-body text-xs md:text-sm uppercase tracking-[0.18em] mb-6"
+        style={{ color: "#6B7280", letterSpacing: "0.18em" }}
+      >
+        Respaldado por principios de instituciones financieras reconocidas
+      </p>
+      <div className="ms-fade-edges overflow-hidden">
+        <div className="ms-marquee-slow flex items-center gap-12 md:gap-20 px-4" style={{ width: "max-content" }}>
+          {items.map((src, i) => (
+            <img
+              key={i}
+              src={src}
+              alt="Logo institución financiera"
+              loading="lazy"
+              className="h-12 md:h-16 w-auto object-contain opacity-90 hover:opacity-100 transition-opacity"
+            />
+          ))}
+        </div>
       </div>
     </section>
   );
