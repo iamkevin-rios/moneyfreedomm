@@ -224,8 +224,20 @@ function Hero() {
             letterSpacing: "-0.02em",
           }}
         >
-          Aprende a organizar tu dinero y deja de llegar ajustado a fin de mes, incluso si tu sueldo no aumenta.
+          Aprende a organizar tu dinero y deja de llegar ajustado{" "}
+          <span
+            style={{
+              color: C.blue,
+              textDecoration: "underline",
+              textDecorationColor: C.blue,
+              textUnderlineOffset: "6px",
+              textDecorationThickness: "3px",
+            }}
+          >
+            a fin de mes, incluso si tu sueldo no aumenta.
+          </span>
         </h1>
+
 
         {/* Subheadline */}
         <p className="mt-4 text-[14px] sm:text-[15px] leading-relaxed" style={{ color: "#555" }}>
