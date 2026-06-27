@@ -16,7 +16,7 @@ import garantiaBadgesAsset from "@/assets/garantia-badges-nuevo.webp.asset.json"
 const garantiaBadges = garantiaBadgesAsset.url;
 
 /* =========================================================================
-   MODO SOBREVIVIR 2026 — Landing v3
+   ROMPE EL CICLO DE QUEDARTE SIN DINERO — Landing v3
    Paleta:
    Azul #2196F3 · Azul oscuro #0D47A1 · Verde #4CAF50 · Rojo #E53935
    Rojo oscuro #B71C1C · Dorado #D4AF37 · Fondo #F5F5F5 · Texto #212121
@@ -468,7 +468,7 @@ function Authority() {
               El problema es que nadie nos enseñó a manejar nuestras emociones con el dinero.
             </p>
             <p>
-              Por eso creé <strong>MODO SOBREVIVIR 2026</strong>.
+              Por eso creé <strong>ROMPE EL CICLO DE QUEDARTE SIN DINERO</strong>.
             </p>
           </div>
         </div>
@@ -859,7 +859,7 @@ function Pricing() {
           }}
         >
           <div className="space-y-2 text-[14px] sm:text-[15px]" style={{ color: "rgba(255,255,255,0.92)" }}>
-            <Row label="Ebook MODO SOBREVIVIR 2026" v="$65 USD" />
+            <Row label="Ebook ROMPE EL CICLO DE QUEDARTE SIN DINERO" v="$65 USD" />
             <Row label="Bono #1: Comidas Baratas" v="$19 USD" strike />
             <Row label="Bono #2: Apps Gratis" v="$15 USD" strike />
             <Row label="Bono #3: Detox Financiero 7 Días" v="$27 USD" strike />
@@ -1163,7 +1163,7 @@ function Footer() {
   return (
     <footer className="py-12 px-6" style={{ background: C.text, color: C.white }}>
       <div className="mx-auto max-w-3xl text-center space-y-4">
-        <p className="font-ms-head font-bold text-lg">MODO SOBREVIVIR 2026</p>
+        <p className="font-ms-head font-bold text-lg">ROMPE EL CICLO DE QUEDARTE SIN DINERO</p>
         <p className="text-[13px] leading-relaxed" style={{ color: "rgba(255,255,255,0.60)" }}>
           Los resultados individuales pueden variar. Este ebook provee educación financiera general,
           no asesoría financiera profesional.
