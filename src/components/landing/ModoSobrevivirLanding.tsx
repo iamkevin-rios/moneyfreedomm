@@ -308,15 +308,20 @@ function TrustLogos() {
         Respaldado por principios de instituciones financieras reconocidas
       </p>
       <div className="ms-fade-edges overflow-hidden">
-        <div className="ms-marquee-slow flex items-center gap-12 md:gap-20 px-4" style={{ width: "max-content" }}>
+        <div className="ms-marquee-slow flex items-center gap-6 md:gap-10 px-4" style={{ width: "max-content" }}>
           {items.map((src, i) => (
-            <img
+            <div
               key={i}
-              src={src}
-              alt="Logo institución financiera"
-              loading="lazy"
-              className="h-12 md:h-16 w-auto object-contain opacity-90 hover:opacity-100 transition-opacity"
-            />
+              className="flex items-center justify-center bg-white rounded-xl shadow-sm border"
+              style={{ borderColor: C.border, width: 180, height: 110, padding: 18 }}
+            >
+              <img
+                src={src}
+                alt="Logo institución financiera"
+                loading="lazy"
+                className="max-h-full max-w-full w-auto h-auto object-contain"
+              />
+            </div>
           ))}
         </div>
       </div>
