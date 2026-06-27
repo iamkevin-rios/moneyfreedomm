@@ -150,7 +150,7 @@ export function ModoSobrevivirLanding() {
       currency: "USD",
     });
 
-    const marks = { 25: false, 50: false, 75: false, 100: false };
+    const marks = { 50: false, 75: false, 100: false };
     const onScroll = () => {
       const h = document.documentElement.scrollHeight - window.innerHeight;
       if (h <= 0) return;
