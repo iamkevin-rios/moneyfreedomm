@@ -11,21 +11,27 @@ import testimonialRoberto from "@/assets/testimonial-roberto.webp.asset.json";
 import testimonialFernanda from "@/assets/testimonial-fernanda.webp.asset.json";
 
 /* =========================================================================
-   MODO SOBREVIVIR 2026 — Landing
-   Paleta (5 roles, exacta):
-   Principal #2196F3 · Secundario #4CAF50 · Fondo #F5F5F5
-   Texto #212121 · Acento #E53935 · Bonos suave #E8F5E9
+   MODO SOBREVIVIR 2026 — Landing v3
+   Paleta:
+   Azul #2196F3 · Azul oscuro #0D47A1 · Verde #4CAF50 · Rojo #E53935
+   Rojo oscuro #B71C1C · Dorado #D4AF37 · Fondo #F5F5F5 · Texto #212121
+   Morado-azulado oscuro #1A1438 → #251D4D
+   Fuentes: Sora (heads) · Inter (body) · Space Grotesk (números)
    ========================================================================= */
 
 const CHECKOUT_URL = "https://pay.hotmart.com/I106177202G?checkoutMode=10";
 
 const C = {
-  primary: "#2196F3",
-  secondary: "#4CAF50",
+  blue: "#2196F3",
+  blueDark: "#0D47A1",
+  green: "#4CAF50",
+  red: "#E53935",
+  redDark: "#B71C1C",
+  gold: "#D4AF37",
   bg: "#F5F5F5",
   text: "#212121",
-  accent: "#E53935",
-  bonusSoft: "#E8F5E9",
+  dark1: "#1A1438",
+  dark2: "#251D4D",
   white: "#FFFFFF",
   border: "#E0E0E0",
 };
@@ -36,7 +42,6 @@ function scrollToPrecio(e?: React.MouseEvent) {
   const el = document.getElementById("precio-hero");
   if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
-
 
 function useReveal<T extends HTMLElement>() {
   const ref = useRef<T>(null);
@@ -67,7 +72,7 @@ function Reveal({ children, className = "" }: { children: ReactNode; className?:
       className={className}
       style={{
         opacity: v ? 1 : 0,
-        transform: v ? "translateY(0)" : "translateY(30px)",
+        transform: v ? "translateY(0)" : "translateY(24px)",
         transition: "opacity .7s ease-out, transform .7s cubic-bezier(.2,.8,.2,1)",
       }}
     >
@@ -79,13 +84,11 @@ function Reveal({ children, className = "" }: { children: ReactNode; className?:
 /* ----------------------------- CTA ----------------------------- */
 function Cta({
   children,
-  pulse = false,
   full = false,
   anchor = false,
   className = "",
 }: {
   children: ReactNode;
-  pulse?: boolean;
   full?: boolean;
   anchor?: boolean;
   className?: string;
@@ -109,22 +112,9 @@ function Cta({
       href={anchor ? "#precio-hero" : CHECKOUT_URL}
       onClick={handleClick}
       rel={anchor ? undefined : "noopener noreferrer"}
-      className={`inline-flex items-center justify-center gap-2 rounded-lg font-body font-semibold text-white px-8 py-4 text-base sm:text-[17px] transition-all duration-200 hover:scale-[1.03] text-center leading-tight tracking-normal ${
+      className={`ms-cta font-ms-head font-bold inline-flex items-center justify-center gap-2 rounded-xl px-7 py-4 text-base sm:text-[17px] text-center leading-tight ${
         full ? "w-full" : ""
       } ${className}`}
-      style={{
-        background: C.secondary,
-        boxShadow: "0 6px 18px rgba(76,175,80,0.30)",
-        animation: pulse
-          ? "cta-attention 3s ease-in-out infinite, cta-pulse 2s ease-in-out infinite"
-          : "cta-attention 3s ease-in-out infinite",
-      }}
-      onMouseEnter={(e) =>
-        (e.currentTarget.style.boxShadow = "0 8px 24px rgba(229,57,53,0.35)")
-      }
-      onMouseLeave={(e) =>
-        (e.currentTarget.style.boxShadow = "0 6px 18px rgba(76,175,80,0.30)")
-      }
     >
       <span>{children}</span>
       <span aria-hidden>→</span>
@@ -136,11 +126,11 @@ function Cta({
 export function ModoSobrevivirLanding() {
   return (
     <div
-      className="min-h-screen font-body overflow-x-hidden"
+      className="min-h-screen font-ms-body overflow-x-hidden"
       style={{ background: C.bg, color: C.text }}
     >
-      <StickyBar />
-      <div className="h-11 sm:h-10" aria-hidden />
+      <UrgencyBar />
+      <div className="h-10" aria-hidden />
       <Hero />
       <Pain />
       <Stats />
@@ -151,8 +141,9 @@ export function ModoSobrevivirLanding() {
       <Modules />
       <Testimonials />
       <Bonuses />
-      <Faq />
       <Pricing />
+      <Faq />
+      <Investment />
       <Guarantee />
       <FinalCta />
       <Footer />
@@ -160,19 +151,30 @@ export function ModoSobrevivirLanding() {
   );
 }
 
-/* =========================== 1. STICKY BAR =========================== */
-function StickyBar() {
+/* =========================== 1. URGENCY BAR (marquee) =========================== */
+function UrgencyBar() {
+  const messages = [
+    "🔥 92% de descuento por tiempo limitado",
+    "↩ Garantía de 7 días · Compra 100% segura",
+    "⚡ Acceso inmediato tras el pago",
+    "💳 De $65 USD por apenas $5 USD",
+  ];
+  const loop = [...messages, ...messages, ...messages, ...messages];
   return (
     <div
-      className="fixed top-0 left-0 right-0 z-[9999] text-white"
-      style={{ background: C.accent }}
+      className="fixed top-0 left-0 right-0 z-[9999] text-white overflow-hidden ms-marquee-pause"
+      style={{ background: C.red, height: 40 }}
     >
-      <div className="mx-auto max-w-6xl px-3 sm:px-5 py-2 flex items-center justify-center gap-3">
-        <p className="text-[13px] sm:text-sm font-medium leading-tight text-center">
-          De <span className="line-through opacity-80">$65 USD</span> por apenas{" "}
-          <span className="font-bold">$5 USD</span>
-          <span className="hidden sm:inline opacity-90"> · (expira en breve)</span>
-        </p>
+      <div className="ms-marquee-track flex items-center whitespace-nowrap h-full" style={{ width: "max-content" }}>
+        {loop.map((m, i) => (
+          <span
+            key={i}
+            className="font-ms-body font-medium text-[13px] sm:text-sm px-6 inline-flex items-center"
+          >
+            {m}
+            <span className="mx-6 opacity-50">•</span>
+          </span>
+        ))}
       </div>
     </div>
   );
@@ -188,47 +190,53 @@ function Hero() {
   ];
   return (
     <section
-      className="py-16 md:py-20"
-      style={{ background: C.primary, color: C.white }}
+      className="py-14 md:py-20"
+      style={{ background: `linear-gradient(180deg, ${C.blue} 0%, ${C.blueDark} 100%)`, color: C.white }}
     >
       <div className="mx-auto max-w-4xl px-5 text-center">
+        <div
+          className="inline-block rounded-full px-4 py-1.5 mb-6 text-[12px] sm:text-[13px] font-ms-body font-semibold"
+          style={{ background: "rgba(255,255,255,0.14)", border: "1px solid rgba(255,255,255,0.25)" }}
+        >
+          De <span className="line-through opacity-70">$65 USD</span> por apenas{" "}
+          <span className="font-ms-num font-bold" style={{ color: C.gold }}>$5 USD</span>
+          <span className="opacity-80"> · (expira en breve)</span>
+        </div>
+
         <h1
-          className="font-display font-bold whitespace-pre-line"
+          className="font-ms-head font-extrabold"
           style={{
-            fontSize: "clamp(1.5rem, 4.2vw, 2.25rem)",
-            lineHeight: 1.15,
-            letterSpacing: "-0.01em",
+            fontSize: "clamp(1.7rem, 5.2vw, 2.75rem)",
+            lineHeight: 1.12,
+            letterSpacing: "-0.02em",
           }}
         >
-          Aprende a organizar tu dinero y deja de llegar ajustado a fin de mes, incluso si tu sueldo no aumenta
+          Deja de preocuparte por hacia dónde va tu dinero y aprende a controlarlo aunque ganes poco
         </h1>
 
         <p
-          className="mx-auto mt-6 max-w-xl text-[17px] sm:text-lg leading-relaxed italic font-medium px-4 py-2.5 rounded-lg"
-          style={{ 
-            color: "rgba(255,255,255,0.95)",
-            background: "rgba(255,255,255,0.08)",
-            border: "1px solid rgba(255,255,255,0.15)"
-          }}
+          className="mx-auto mt-5 max-w-xl text-[15px] sm:text-[17px] leading-relaxed"
+          style={{ color: "rgba(255,255,255,0.92)" }}
         >
-          La forma más simple de controlar tus ingresos y gastos, usada por miles de personas.
+          Un método simple para organizar lo que ganas, controlar en qué lo gastas y empezar a
+          ahorrar sin necesitar ganar más.
         </p>
 
         <div className="mt-8">
           <img
             src={heroMockup}
             alt="MODO SOBREVIVIR 2026"
-            className="mx-auto w-full max-w-sm rounded-2xl shadow-2xl"
+            className="mx-auto w-full max-w-xs sm:max-w-sm rounded-2xl shadow-2xl"
             loading="eager"
           />
         </div>
 
         <ul className="mt-8 grid gap-2.5 max-w-md mx-auto text-left">
           {bullets.map((t) => (
-            <li key={t} className="flex items-start gap-3 text-[15px]">
+            <li key={t} className="flex items-start gap-3 text-[14px] sm:text-[15px]">
               <span
                 className="mt-0.5 flex-shrink-0 inline-flex h-5 w-5 items-center justify-center rounded-full font-bold text-[12px] text-white"
-                style={{ background: C.accent }}
+                style={{ background: C.green }}
               >
                 ✓
               </span>
@@ -237,9 +245,40 @@ function Hero() {
           ))}
         </ul>
 
-        {/* CTA principal */}
-        <div className="mt-12 mx-auto max-w-md">
+        <div className="mt-10 mx-auto max-w-md">
           <Cta full anchor>Sí, quiero ahorrar todos los meses</Cta>
+        </div>
+
+        <p className="mt-5 text-[13px] sm:text-sm" style={{ color: "rgba(255,255,255,0.85)" }}>
+          🔒 Pago seguro &nbsp;·&nbsp; ⚡ Acceso inmediato
+        </p>
+
+        {/* Día 1 vs Día 15 */}
+        <div className="mt-10 grid grid-cols-2 gap-3 max-w-md mx-auto">
+          <div
+            className="rounded-xl p-4 text-left"
+            style={{ background: "rgba(76,175,80,0.18)", border: "1px solid rgba(76,175,80,0.45)" }}
+          >
+            <p className="text-[11px] uppercase font-ms-body font-bold tracking-widest" style={{ color: "#A5E5A8" }}>
+              Día 1 del mes
+            </p>
+            <p className="mt-2 text-2xl">😎</p>
+            <p className="mt-1 text-[13px]" style={{ color: "rgba(255,255,255,0.9)" }}>
+              "Tengo todo controlado"
+            </p>
+          </div>
+          <div
+            className="rounded-xl p-4 text-left"
+            style={{ background: "rgba(229,57,53,0.18)", border: "1px solid rgba(229,57,53,0.45)" }}
+          >
+            <p className="text-[11px] uppercase font-ms-body font-bold tracking-widest" style={{ color: "#FFA8A6" }}>
+              Día 15 del mes
+            </p>
+            <p className="mt-2 text-2xl">😩</p>
+            <p className="mt-1 text-[13px]" style={{ color: "rgba(255,255,255,0.9)" }}>
+              "¿Otra vez sin plata?"
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -252,32 +291,31 @@ function Pain() {
     <section className="py-20 md:py-24" style={{ background: C.bg }}>
       <Reveal className="mx-auto max-w-2xl px-6 text-center">
         <h2
-          className="font-display font-bold text-3xl md:text-4xl mb-10"
-          style={{ color: C.primary, letterSpacing: "-0.02em" }}
+          className="font-ms-head font-bold text-3xl md:text-4xl mb-10"
+          style={{ color: C.blueDark }}
         >
           ¿Te suena familiar esto?
         </h2>
-        <div className="space-y-5 text-left text-[17px] leading-relaxed" style={{ color: C.text }}>
+        <div className="space-y-5 text-left text-[16px] sm:text-[17px] leading-relaxed">
           <p>
             Es viernes por la noche. Revisas tu cuenta bancaria y piensas:{" "}
             <em>"¿En qué carajo gasté tanto dinero esta semana?"</em>
           </p>
+          <p>Sabes que no compraste nada "grande", pero de alguna manera, otra vez, el dinero se evaporó.</p>
           <p>
-            Sabes que no compraste nada "grande", pero de alguna manera, otra vez, el dinero
-            se evaporó.
-          </p>
-          <p>
-            El delivery de ayer. Los cafés de la mañana. Esa compra "pequeñita" en Instagram
-            que te convenció con un 50% de descuento. El Uber porque "solo por esta vez".
+            El delivery de ayer. Los cafés de la mañana. Esa compra "pequeñita" en Instagram que te
+            convenció con un 50% de descuento. El Uber porque "solo por esta vez".
           </p>
           <p>Y ahí estás otra vez, calculando si te alcanza para llegar a fin de mes.</p>
         </div>
-        <p
-          className="mt-10 font-display font-bold text-center"
-          style={{ color: C.text, fontSize: "clamp(1.5rem, 4vw, 1.75rem)", letterSpacing: "-0.02em" }}
+        <div
+          className="mt-10 rounded-2xl px-6 py-8 mx-auto max-w-lg"
+          style={{ background: `linear-gradient(135deg, ${C.dark1}, ${C.dark2})`, color: C.white }}
         >
-          No estás solo. Y no es tu culpa.
-        </p>
+          <p className="font-ms-head font-bold text-2xl md:text-3xl" style={{ letterSpacing: "-0.02em" }}>
+            No estás solo. Y no es tu culpa.
+          </p>
+        </div>
       </Reveal>
     </section>
   );
@@ -295,18 +333,14 @@ function Stats() {
     <section className="py-20 md:py-24" style={{ background: C.white }}>
       <Reveal className="mx-auto max-w-5xl px-6">
         <div className="mx-auto max-w-2xl text-center mb-12">
-          <h2
-            className="font-display font-bold text-2xl md:text-3xl"
-            style={{ color: C.primary, letterSpacing: "-0.02em" }}
-          >
+          <h2 className="font-ms-head font-bold text-2xl md:text-3xl" style={{ color: C.blueDark }}>
             La verdad que nadie te dice sobre el dinero en Latinoamérica
           </h2>
-          <p className="mt-5 text-base md:text-[17px]" style={{ color: C.text }}>
+          <p className="mt-5 text-[15px] md:text-[17px]">
             Según el último estudio de CAF (Banco de Desarrollo de América Latina), el{" "}
-            <strong>78% de los adultos</strong> en la región vive con estrés financiero
-            constante.
+            <strong>78% de los adultos</strong> en la región vive con estrés financiero constante.
           </p>
-          <p className="mt-3 text-base md:text-[17px]" style={{ color: C.text }}>
+          <p className="mt-3 text-[15px] md:text-[17px]">
             No porque ganen poco necesariamente. Porque{" "}
             <strong>nadie nos enseñó a manejar el dinero emocionalmente.</strong>
           </p>
@@ -317,25 +351,20 @@ function Stats() {
             <div
               key={s.n}
               className="rounded-xl p-5 sm:p-6"
-              style={{ background: C.white, border: `1px solid ${C.border}` }}
+              style={{ background: C.white, border: `1px solid ${C.border}`, boxShadow: "0 2px 10px rgba(0,0,0,0.04)" }}
             >
               <div
-                className="font-display font-extrabold"
-                style={{ color: C.primary, fontSize: "clamp(2.25rem, 6vw, 3rem)", lineHeight: 1 }}
+                className="font-ms-num font-bold"
+                style={{ color: C.blue, fontSize: "clamp(2.25rem, 6vw, 3rem)", lineHeight: 1 }}
               >
                 {s.n}
               </div>
-              <p className="mt-3 text-sm leading-relaxed" style={{ color: C.text }}>
-                {s.t}
-              </p>
+              <p className="mt-3 text-sm leading-relaxed">{s.t}</p>
             </div>
           ))}
         </div>
 
-        <p
-          className="text-center mt-12 font-display font-semibold text-xl"
-          style={{ color: C.text }}
-        >
+        <p className="text-center mt-12 font-ms-head font-semibold text-xl">
           Pero aquí viene lo que más duele...
         </p>
       </Reveal>
@@ -353,10 +382,13 @@ function Agitation() {
     "Una cultura donde disfrutar el dinero está súper normalizado",
   ];
   return (
-    <section className="py-20 md:py-24" style={{ background: C.primary, color: C.white }}>
+    <section
+      className="py-20 md:py-24"
+      style={{ background: `linear-gradient(180deg, ${C.dark1}, ${C.dark2})`, color: C.white }}
+    >
       <Reveal className="mx-auto max-w-3xl px-6">
         <h2
-          className="font-display font-extrabold text-center mb-8"
+          className="font-ms-head font-extrabold text-center mb-8"
           style={{ fontSize: "clamp(2rem, 6vw, 2.75rem)", letterSpacing: "-0.02em", lineHeight: 1.1 }}
         >
           El problema no es tu salario.
@@ -364,16 +396,14 @@ function Agitation() {
           Es el caos.
         </h2>
 
-        <div className="space-y-5 text-base md:text-lg leading-relaxed" style={{ color: "rgba(255,255,255,0.88)" }}>
+        <div className="space-y-5 text-[15px] md:text-lg leading-relaxed" style={{ color: "rgba(255,255,255,0.88)" }}>
           <p>
-            ¿Has notado que hay personas que ganan menos que tú y tienen su dinero más
-            organizado? ¿Que hay gente con sueldos básicos que logra ahorrar mientras tú,
-            que "ganas bien", llegas justo a fin de mes?
+            ¿Has notado que hay personas que ganan menos que tú y tienen su dinero más organizado?
+            ¿Que hay gente con sueldos básicos que logra ahorrar mientras tú, que "ganas bien",
+            llegas justo a fin de mes?
           </p>
           <p className="text-white">
-            <strong>
-              La diferencia no está en cuánto ganas. Está en cómo organizas lo que ganas.
-            </strong>
+            <strong>La diferencia no está en cuánto ganas. Está en cómo organizas lo que ganas.</strong>
           </p>
           <p>
             Y los consejos financieros de Google no te van a ayudar. Fueron escritos por
@@ -383,13 +413,13 @@ function Agitation() {
           <ul className="space-y-2.5 pt-2">
             {list.map((i) => (
               <li key={i} className="flex gap-3">
-                <span className="mt-2 h-1.5 w-1.5 rounded-full flex-shrink-0" style={{ background: C.accent }} />
+                <span className="mt-1 font-bold" style={{ color: C.red }}>✕</span>
                 <span>{i}</span>
               </li>
             ))}
           </ul>
 
-          <p className="pt-6 font-display font-bold text-center text-xl md:text-2xl text-white">
+          <p className="pt-6 font-ms-head font-bold text-center text-xl md:text-2xl text-white">
             Por eso necesitas algo diferente.
             <br />
             Necesitas un sistema hecho para nuestra realidad.
@@ -415,39 +445,32 @@ function Authority() {
     <section className="py-20 md:py-24" style={{ background: C.white }}>
       <Reveal className="mx-auto max-w-3xl px-6">
         <div
-          className="rounded-xl p-8 md:p-12"
+          className="rounded-2xl p-8 md:p-12"
           style={{
             background: C.white,
-            borderLeft: `4px solid ${C.primary}`,
-            boxShadow: "0 2px 16px rgba(33,150,243,0.12)",
+            borderLeft: `4px solid ${C.blue}`,
+            boxShadow: "0 4px 24px rgba(33,150,243,0.12)",
           }}
         >
-          <p
-            className="font-body font-semibold text-xs uppercase"
-            style={{ color: C.secondary, letterSpacing: "2px" }}
-          >
+          <p className="font-ms-body font-semibold text-xs uppercase" style={{ color: C.green, letterSpacing: "2px" }}>
             SOBRE EL CREADOR
           </p>
-          <h2
-            className="mt-3 font-display font-bold text-2xl md:text-[28px]"
-            style={{ color: C.text, letterSpacing: "-0.02em" }}
-          >
+          <h2 className="mt-3 font-ms-head font-bold text-2xl md:text-[28px]" style={{ color: C.text }}>
             ¿Y quién soy yo para decirte esto?
           </h2>
-          <div className="mt-6 space-y-4 text-base leading-relaxed" style={{ color: C.text }}>
+          <div className="mt-6 space-y-4 text-[15px] md:text-base leading-relaxed">
             <p>
               Me llamo <strong>Thayson</strong> y en los últimos 8 años ayudé a más de{" "}
               <strong>2,800 personas</strong> a salir del caos financiero.
             </p>
             <p>
-              No soy economista con teorías de universidad. Soy alguien que también llegó a
-              diciembre sin entender cómo se fue el dinero, que estudió qué funciona de
-              verdad en nuestra región, y que armó un sistema que hoy usan miles de personas.
+              No soy economista con teorías de universidad. Soy alguien que también llegó a diciembre
+              sin entender cómo se fue el dinero, que estudió qué funciona de verdad en nuestra
+              región, y que armó un sistema que hoy usan miles de personas.
             </p>
             <p>
-              Lo que aprendí en ese proceso fue que el problema nunca fue no saber sobre
-              finanzas. El problema es que nadie nos enseñó a manejar nuestras emociones con
-              el dinero.
+              Lo que aprendí en ese proceso fue que el problema nunca fue no saber sobre finanzas.
+              El problema es que nadie nos enseñó a manejar nuestras emociones con el dinero.
             </p>
             <p>
               Por eso creé <strong>MODO SOBREVIVIR 2026</strong>.
@@ -472,31 +495,27 @@ function Positioning() {
     <section className="py-20 md:py-24" style={{ background: C.bg }}>
       <Reveal className="mx-auto max-w-3xl px-6">
         <h2
-          className="font-display font-bold text-center text-3xl md:text-4xl"
-          style={{ color: C.primary, letterSpacing: "-0.02em" }}
+          className="font-ms-head font-bold text-center text-3xl md:text-4xl"
+          style={{ color: C.blueDark }}
         >
           No es otro curso aburrido sobre inversiones que no puedes pagar.
         </h2>
-        <p className="mt-5 text-center text-base md:text-lg" style={{ color: C.text }}>
-          Es el sistema anti-caos que te ayuda a:
-        </p>
+        <p className="mt-5 text-center text-[15px] md:text-lg">Es el sistema anti-caos que te ayuda a:</p>
 
         <ul className="mt-10 grid gap-3">
           {items.map((t) => (
             <li
               key={t}
-              className="flex items-start gap-3 rounded-lg px-5 py-4"
+              className="flex items-start gap-3 rounded-xl px-5 py-4"
               style={{ background: C.white, border: `1px solid ${C.border}` }}
             >
               <span
                 className="flex-shrink-0 inline-flex h-6 w-6 items-center justify-center rounded-full text-white font-bold text-[13px]"
-                style={{ background: C.accent }}
+                style={{ background: C.green }}
               >
                 ✓
               </span>
-              <span className="text-[15px] md:text-base" style={{ color: C.text }}>
-                {t}
-              </span>
+              <span className="text-[15px] md:text-base">{t}</span>
             </li>
           ))}
         </ul>
@@ -511,38 +530,20 @@ function Positioning() {
 /* =========================== 8. THREE STEPS =========================== */
 function ThreeSteps() {
   const steps = [
-    {
-      n: "01",
-      t: "Radiografía de tu dinero",
-      d: "Por fin sabrás a dónde se va cada dólar que ganas. El 73% de personas no puede responder eso. Cuando lo descubras, el cambio es inmediato.",
-    },
-    {
-      n: "02",
-      t: "Activa el modo ahorro sin sacrificarte",
-      d: "Aprenderás qué cortar primero — lo que menos duele y más ahorra. No dejar de vivir bien. Vivir mejor con lo mismo que ya tienes.",
-    },
-    {
-      n: "03",
-      t: "Construye tu escudo financiero",
-      d: "Crea tu fondo de emergencia desde cero. Aunque empieces ahorrando solo $5 a la semana, la matemática trabaja a tu favor.",
-    },
+    { n: "01", t: "Radiografía de tu dinero", d: "Por fin sabrás a dónde se va cada dólar que ganas. El 73% de personas no puede responder eso. Cuando lo descubras, el cambio es inmediato." },
+    { n: "02", t: "Activa el modo ahorro sin sacrificarte", d: "Aprenderás qué cortar primero — lo que menos duele y más ahorra. No dejar de vivir bien. Vivir mejor con lo mismo que ya tienes." },
+    { n: "03", t: "Construye tu escudo financiero", d: "Crea tu fondo de emergencia desde cero. Aunque empieces ahorrando solo $5 a la semana, la matemática trabaja a tu favor." },
   ];
   return (
-    <section className="py-20 md:py-24" style={{ background: C.primary, color: C.white }}>
+    <section className="py-20 md:py-24" style={{ background: C.white }}>
       <Reveal className="mx-auto max-w-5xl px-6">
-        <p
-          className="text-center font-body font-semibold text-xs uppercase"
-          style={{ color: "rgba(255,255,255,0.70)", letterSpacing: "2px" }}
-        >
+        <p className="text-center font-ms-body font-semibold text-xs uppercase" style={{ color: C.green, letterSpacing: "2px" }}>
           CÓMO FUNCIONA
         </p>
-        <h2
-          className="mt-3 text-center font-display font-extrabold"
-          style={{ fontSize: "clamp(2rem, 5vw, 2.5rem)", letterSpacing: "-0.02em" }}
-        >
-          FUNCIONA EN 3 PASOS SIMPLES
+        <h2 className="mt-3 text-center font-ms-head font-extrabold" style={{ color: C.blueDark, fontSize: "clamp(2rem, 5vw, 2.5rem)" }}>
+          Funciona en 3 pasos simples
         </h2>
-        <p className="mt-3 text-center text-base md:text-lg" style={{ color: "rgba(255,255,255,0.80)" }}>
+        <p className="mt-3 text-center text-[15px] md:text-lg">
           Activa tu sistema financiero personal en menos de una semana
         </p>
 
@@ -550,21 +551,16 @@ function ThreeSteps() {
           {steps.map((s) => (
             <div
               key={s.n}
-              className="rounded-xl p-7"
-              style={{ background: C.white, boxShadow: "0 4px 20px rgba(0,0,0,0.10)" }}
+              className="rounded-2xl p-7"
+              style={{ background: C.bg, border: `1px solid ${C.border}` }}
             >
-              <div
-                className="font-display font-black"
-                style={{ color: C.primary, fontSize: 40, lineHeight: 1 }}
-              >
+              <div className="font-ms-num font-bold" style={{ color: C.blue, fontSize: 44, lineHeight: 1 }}>
                 {s.n}
               </div>
-              <h3 className="mt-3 font-display font-bold text-lg" style={{ color: C.text }}>
+              <h3 className="mt-3 font-ms-head font-bold text-lg" style={{ color: C.text }}>
                 {s.t}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed" style={{ color: C.text }}>
-                {s.d}
-              </p>
+              <p className="mt-2 text-[14px] leading-relaxed">{s.d}</p>
             </div>
           ))}
         </div>
@@ -573,103 +569,179 @@ function ThreeSteps() {
   );
 }
 
-/* =========================== 9. MODULES =========================== */
+/* =========================== 9. MODULES (dark + gold) =========================== */
 function Modules() {
   const mods = [
-    {
-      n: "MÓDULO 01",
-      t: "EL RESET FINANCIERO",
-      sub: "La verdad: no eres pobre… estás desorganizado",
-      d: "Descubre qué destruye tu dinero cada mes. Un test, un diagnóstico, un mapa de gastos real. Sin excusas.",
-    },
-    {
-      n: "MÓDULO 02",
-      t: "SISTEMA ANTI-GASTOS IMPULSIVOS",
-      sub: "Cómo dejar de comprar cosas inútiles",
-      d: "Frena el impulso antes de que tu billetera lo sienta. Sin prohibirte nada. Sin culpa. Solo control real.",
-    },
-    {
-      n: "MÓDULO 03",
-      t: "PRESUPUESTO SIMPLE PARA GENTE NORMAL",
-      sub: "El presupuesto que NO da flojera",
-      d: "Maneja tu plata en 10 minutos por semana. Sin Excel, sin estrés. El único método que sí se mantiene.",
-    },
-    {
-      n: "MÓDULO 04",
-      t: "SOBREVIVIR A FIN DE MES",
-      sub: "Qué hacer cuando el dinero ya no alcanza",
-      d: "Corta lo correcto, paga lo urgente y rompe el ciclo quincena → gastar → sufrir.",
-    },
-    {
-      n: "MÓDULO 05",
-      t: "AHORRAR AUNQUE GANES POCO",
-      sub: "Sí puedes ahorrar aunque creas que no",
-      d: "Micro ahorro, redondeo automático, guardar sin sentirlo. El ingreso no es el problema — el sistema sí.",
-    },
-    {
-      n: "MÓDULO 06",
-      t: "DEUDAS Y ANSIEDAD FINANCIERA",
-      sub: "Cómo dejar de sentir culpa por el dinero",
-      d: "Negocia, prioriza y empieza a pagar sin paralizarte. Menos estrés, más claridad, una deuda menos cada mes.",
-    },
-    {
-      n: "MÓDULO 07",
-      t: "PLAN 2026: DINERO MÁS INTELIGENTE",
-      sub: "Cómo dejar de sobrevivir y empezar a avanzar",
-      d: "Fondo de emergencia, metas reales y tus primeros ingresos extra. El paso de sobrevivir a construir empieza exactamente aquí.",
-    },
+    { n: "01", t: "EL RESET FINANCIERO", sub: "La verdad: no eres pobre… estás desorganizado", d: "Descubre qué destruye tu dinero cada mes. Un test, un diagnóstico, un mapa de gastos real. Sin excusas." },
+    { n: "02", t: "SISTEMA ANTI-GASTOS IMPULSIVOS", sub: "Cómo dejar de comprar cosas inútiles", d: "Frena el impulso antes de que tu billetera lo sienta. Sin prohibirte nada. Sin culpa. Solo control real." },
+    { n: "03", t: "PRESUPUESTO SIMPLE PARA GENTE NORMAL", sub: "El presupuesto que NO da flojera", d: "Maneja tu plata en 10 minutos por semana. Sin Excel, sin estrés. El único método que sí se mantiene." },
+    { n: "04", t: "SOBREVIVIR A FIN DE MES", sub: "Qué hacer cuando el dinero ya no alcanza", d: "Corta lo correcto, paga lo urgente y rompe el ciclo quincena → gastar → sufrir." },
+    { n: "05", t: "AHORRAR AUNQUE GANES POCO", sub: "Sí puedes ahorrar aunque creas que no", d: "Micro ahorro, redondeo automático, guardar sin sentirlo. El ingreso no es el problema — el sistema sí." },
+    { n: "06", t: "DEUDAS Y ANSIEDAD FINANCIERA", sub: "Cómo dejar de sentir culpa por el dinero", d: "Negocia, prioriza y empieza a pagar sin paralizarte. Menos estrés, más claridad, una deuda menos cada mes." },
+    { n: "07", t: "PLAN 2026: DINERO MÁS INTELIGENTE", sub: "Cómo dejar de sobrevivir y empezar a avanzar", d: "Fondo de emergencia, metas reales y tus primeros ingresos extra." },
   ];
   return (
-    <section className="py-20 md:py-24" style={{ background: C.bg }}>
-      <Reveal className="mx-auto max-w-5xl px-6">
-        <p
-          className="text-center font-body font-semibold text-xs uppercase"
-          style={{ color: C.secondary, letterSpacing: "2px" }}
-        >
-          QUÉ HAY ADENTRO
+    <section
+      className="py-20 md:py-24 relative overflow-hidden"
+      style={{ background: `linear-gradient(160deg, ${C.dark1}, ${C.dark2})`, color: C.white }}
+    >
+      {/* gold glow decorative */}
+      <div
+        aria-hidden
+        className="absolute -top-32 -right-32 w-[420px] h-[420px] rounded-full pointer-events-none"
+        style={{ background: `radial-gradient(circle, ${C.gold}22 0%, transparent 70%)` }}
+      />
+      <Reveal className="relative mx-auto max-w-5xl px-6">
+        <p className="text-center font-ms-body font-semibold text-xs uppercase" style={{ color: C.gold, letterSpacing: "2.5px" }}>
+          CONTENIDO DEL EBOOK
         </p>
         <h2
-          className="mt-3 text-center font-display font-extrabold"
-          style={{ color: C.primary, fontSize: "clamp(2rem, 5vw, 2.25rem)", letterSpacing: "-0.02em" }}
+          className="mt-3 text-center font-ms-head font-extrabold text-white"
+          style={{ fontSize: "clamp(2rem, 5vw, 2.5rem)" }}
         >
           7 módulos. Todo práctico. Cero relleno.
         </h2>
+        <p className="mt-3 text-center text-[15px] md:text-lg" style={{ color: "rgba(255,255,255,0.75)" }}>
+          Cada módulo te deja algo aplicable el mismo día que lo lees.
+        </p>
 
         <div className="mt-12 grid gap-4 md:grid-cols-2">
           {mods.map((m) => (
             <div
               key={m.n}
-              className="rounded-[10px] p-6"
+              className="rounded-[22px] p-6 relative"
               style={{
-                background: C.white,
-                borderLeft: `4px solid ${C.primary}`,
-                boxShadow: "0 2px 12px rgba(0,0,0,0.06)",
+                background: "rgba(255,255,255,0.05)",
+                border: "1px solid rgba(212,175,55,0.22)",
+                backdropFilter: "blur(6px)",
               }}
             >
-              <p
-                className="font-body font-semibold text-[11px] uppercase"
-                style={{ color: C.secondary, letterSpacing: "1px" }}
-              >
-                {m.n}
-              </p>
-              <h3 className="mt-1 font-display font-bold text-base" style={{ color: C.text }}>
-                {m.t}
-              </h3>
-              <p className="mt-1.5 italic text-[13px]" style={{ color: C.primary }}>
-                "{m.sub}"
-              </p>
-              <p className="mt-2 text-[13px] leading-relaxed" style={{ color: C.text }}>
-                {m.d}
-              </p>
+              <div className="flex items-start gap-4">
+                <div
+                  className="flex-shrink-0 flex items-center justify-center font-ms-num font-bold text-xl rounded-full"
+                  style={{
+                    width: 48,
+                    height: 48,
+                    background: `linear-gradient(135deg, ${C.gold}, #B8860B)`,
+                    color: "#1A1438",
+                  }}
+                >
+                  {m.n}
+                </div>
+                <div className="flex-1">
+                  <h3 className="font-ms-head font-bold text-[15px] uppercase text-white" style={{ letterSpacing: "0.02em" }}>
+                    {m.t}
+                  </h3>
+                  <p className="mt-1.5 italic text-[13px]" style={{ color: C.gold }}>
+                    "{m.sub}"
+                  </p>
+                  <p className="mt-2 text-[14px] leading-relaxed" style={{ color: "rgba(255,255,255,0.82)" }}>
+                    {m.d}
+                  </p>
+                </div>
+              </div>
+              <div className="mt-4 flex justify-end">
+                <span className="text-lg" style={{ color: C.gold }}>✓</span>
+              </div>
             </div>
           ))}
         </div>
+
+        <p className="mt-10 text-center text-[14px]" style={{ color: "rgba(255,255,255,0.75)" }}>
+          <strong className="text-white">+50 páginas</strong> de contenido aplicable, sin relleno ni teoría de más.
+        </p>
       </Reveal>
     </section>
   );
 }
 
-/* =========================== 10. BONUSES =========================== */
+/* =========================== 10. TESTIMONIALS (marquee) =========================== */
+function Testimonials() {
+  const ts = [
+    {
+      q: '"Pensé que era otro PDF más, pero las herramientas que brindan me cambiaron la vida. Por primera vez en 3 años veo claramente adónde va mi dinero. Llevo 23 días sin compras impulsivas y ahorré 280 soles este mes."',
+      a: "Ana M., 31 años",
+      img: testimonialAna.url,
+    },
+    {
+      q: '"Lo que más me gustó es que no me prohíbe nada. Sigo saliendo con amigos, pero ahora sé cuándo puedo y cuándo no. El módulo de ansiedad financiera me cambió: antes sufría cada vez que veía mi cuenta, hoy la reviso sin miedo."',
+      a: "Carlos R., 28 años",
+      img: testimonialCarlos.url,
+    },
+    {
+      q: '"Trabajo en finanzas y mi dinero personal era un desastre — la ironía total jajaja. El sistema es súper visual y práctico. En 3 semanas organicé todo y ya tengo mi primer fondo de emergencia de $300."',
+      a: "María José, 35 años",
+      img: testimonialMariaJose.url,
+    },
+    {
+      q: '"El bonus de apps me ahorró como 300 soles el primer mes. Y el detox financiero lo hice con mi novia, fue divertido y nos ayudó a los dos. Nada de teoría que no sirve, puro contenido real."',
+      a: "Roberto P., 29 años",
+      img: testimonialRoberto.url,
+    },
+    {
+      q: '"Honestamente pensé que con mi sueldo de profesora no iba a poder ahorrar nada. Los microretos funcionan increíble. El de $1 diario parece tonto pero en 2 meses ya tengo $78 guardados sin sentirlo."',
+      a: "Fernanda L., 26 años",
+      img: testimonialFernanda.url,
+    },
+  ];
+  const loop = [...ts, ...ts];
+  return (
+    <section className="py-20 md:py-24" style={{ background: C.bg }}>
+      <div className="mx-auto max-w-6xl px-6">
+        <h2
+          className="text-center font-ms-head font-bold text-3xl md:text-4xl mb-12"
+          style={{ color: C.blueDark }}
+        >
+          Lo que dice la gente que ya está adentro
+        </h2>
+      </div>
+
+      <div className="ms-marquee-pause ms-fade-edges overflow-hidden">
+        <div className="ms-marquee-slow flex gap-5 px-4" style={{ width: "max-content" }}>
+          {loop.map((t, i) => (
+            <div
+              key={i}
+              className="rounded-2xl p-6 flex flex-col flex-shrink-0"
+              style={{
+                width: 320,
+                background: C.white,
+                borderTop: `3px solid ${C.green}`,
+                boxShadow: "0 2px 12px rgba(0,0,0,0.06)",
+              }}
+            >
+              <div className="flex items-center gap-3">
+                <img
+                  src={t.img}
+                  alt={`Foto de ${t.a}`}
+                  width={56}
+                  height={56}
+                  loading="lazy"
+                  decoding="async"
+                  className="rounded-full object-cover"
+                  style={{ width: 56, height: 56, border: `2px solid ${C.green}` }}
+                />
+                <div>
+                  <p className="font-ms-head font-semibold text-sm" style={{ color: C.text }}>{t.a}</p>
+                  <div className="text-base" style={{ color: C.gold, letterSpacing: 1 }}>★★★★★</div>
+                </div>
+              </div>
+              <p className="mt-4 text-[14px] leading-relaxed">{t.q}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-md px-6 mt-12 flex flex-col items-center gap-3">
+        <Cta full>Quiero resultados como estos</Cta>
+        <p className="text-[13px] text-center">
+          Únete a más de 2,847 personas que ya recuperaron el control de su dinero.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/* =========================== 11. BONUSES =========================== */
 function Bonuses() {
   const bonuses = [
     {
@@ -711,18 +783,12 @@ function Bonuses() {
   ];
 
   return (
-    <section className="py-20 md:py-24" style={{ background: C.bonusSoft }}>
+    <section className="py-20 md:py-24" style={{ background: C.white }}>
       <Reveal className="mx-auto max-w-5xl px-6">
-        <p
-          className="text-center font-display font-semibold text-xs uppercase"
-          style={{ color: C.secondary, letterSpacing: "2px" }}
-        >
+        <p className="text-center font-ms-body font-semibold text-xs uppercase" style={{ color: C.green, letterSpacing: "2px" }}>
           BONOS INCLUIDOS · VALOR TOTAL $61 USD
         </p>
-        <h2
-          className="mt-3 text-center font-display font-extrabold"
-          style={{ color: C.text, fontSize: "clamp(2rem, 5vw, 2.25rem)", letterSpacing: "-0.02em" }}
-        >
+        <h2 className="mt-3 text-center font-ms-head font-extrabold" style={{ color: C.blueDark, fontSize: "clamp(2rem, 5vw, 2.25rem)" }}>
           Tres regalos que ya valen
           <br />
           más que el precio
@@ -732,45 +798,36 @@ function Bonuses() {
           {bonuses.map((b) => (
             <div
               key={b.n}
-              className="rounded-[14px] p-6 flex flex-col"
+              className="rounded-2xl p-6 flex flex-col"
               style={{
                 background: C.white,
-                borderTop: `3px solid ${C.secondary}`,
-                boxShadow: "0 2px 16px rgba(76,175,80,0.15)",
+                border: `1px solid ${C.green}`,
+                borderTop: `4px solid ${C.green}`,
+                boxShadow: "0 4px 16px rgba(76,175,80,0.15)",
               }}
             >
               <span
-                className="self-start rounded text-white px-2 py-1 text-[11px] uppercase font-body font-semibold"
-                style={{ background: C.secondary, letterSpacing: "0.5px" }}
+                className="self-start rounded text-white px-2.5 py-1 text-[11px] uppercase font-ms-body font-bold"
+                style={{ background: C.green, letterSpacing: "0.5px" }}
               >
                 {b.n}
               </span>
               <div
                 className="mt-4 -mx-6 flex items-center justify-center overflow-hidden"
-                style={{ background: C.bonusSoft, aspectRatio: "1 / 1" }}
+                style={{ background: "#E8F5E9", aspectRatio: "1 / 1" }}
               >
-                <img
-                  src={b.img}
-                  alt={b.t}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-contain"
-                />
+                <img src={b.img} alt={b.t} loading="lazy" decoding="async" className="w-full h-full object-contain" />
               </div>
-              <h3 className="mt-4 font-display font-bold text-[17px]" style={{ color: C.text }}>
-                {b.t}
-              </h3>
-              <p className="mt-3 font-display font-bold text-base" style={{ color: C.accent }}>
-                Valor: {b.value} →{" "}
-                <span style={{ color: C.secondary }}>HOY GRATIS</span>
+              <h3 className="mt-4 font-ms-head font-bold text-[17px]" style={{ color: C.text }}>{b.t}</h3>
+              <p className="mt-3 font-ms-num font-bold text-[15px]">
+                <span className="line-through opacity-60">{b.value}</span>{" "}
+                → <span style={{ color: C.green }}>HOY GRATIS</span>
               </p>
-              <p className="mt-3 text-sm" style={{ color: C.text }}>
-                {b.intro}
-              </p>
+              <p className="mt-3 text-sm">{b.intro}</p>
               <ul className="mt-3 space-y-2">
                 {b.items.map((it) => (
-                  <li key={it} className="flex gap-2 text-sm" style={{ color: C.text }}>
-                    <span style={{ color: C.accent }}>·</span>
+                  <li key={it} className="flex gap-2 text-sm">
+                    <span style={{ color: C.green }}>✓</span>
                     <span>{it}</span>
                   </li>
                 ))}
@@ -778,86 +835,78 @@ function Bonuses() {
             </div>
           ))}
         </div>
+      </Reveal>
+    </section>
+  );
+}
 
-        {/* Caja valor total */}
+/* =========================== 12. PRICING (dark + gold) =========================== */
+function Pricing() {
+  return (
+    <section
+      id="precio-hero"
+      className="py-20 md:py-24"
+      style={{ background: `linear-gradient(160deg, ${C.dark1}, ${C.dark2})`, color: C.white }}
+    >
+      <Reveal className="mx-auto max-w-xl px-6">
+        <h2
+          className="text-center font-ms-head font-bold text-3xl md:text-4xl mb-8 text-white"
+        >
+          Lo que te llevas hoy
+        </h2>
+
         <div
-          className="mt-12 mx-auto max-w-xl rounded-xl p-6 md:p-8"
+          className="rounded-2xl p-7 md:p-9"
           style={{
-            background: C.white,
-            border: `1px solid ${C.secondary}`,
-            borderLeft: `4px solid ${C.secondary}`,
-            fontFamily: "ui-monospace, 'JetBrains Mono', monospace",
+            background: "rgba(255,255,255,0.04)",
+            border: `1px solid ${C.gold}55`,
+            boxShadow: "0 8px 40px rgba(0,0,0,0.30)",
           }}
         >
-          <p className="font-semibold text-sm mb-3" style={{ color: C.text }}>
-            LO QUE TE LLEVAS HOY:
-          </p>
-          <div className="space-y-1.5 text-[13px] md:text-sm" style={{ color: C.text }}>
-            <div className="flex justify-between gap-2">
-              <span>Ebook MODO SOBREVIVIR 2026</span>
-              <span>$65 USD</span>
-            </div>
-            <div className="flex justify-between gap-2">
-              <span>Bono #1: Comidas Baratas</span>
-              <span>$19 USD</span>
-            </div>
-            <div className="flex justify-between gap-2">
-              <span>Bono #2: Apps Gratis</span>
-              <span>$15 USD</span>
-            </div>
-            <div className="flex justify-between gap-2">
-              <span>Bono #3: Detox Financiero 7 Días</span>
-              <span>$27 USD</span>
+          <div className="space-y-2 text-[14px] sm:text-[15px]" style={{ color: "rgba(255,255,255,0.92)" }}>
+            <Row label="Ebook MODO SOBREVIVIR 2026" v="$65 USD" />
+            <Row label="Bono #1: Comidas Baratas" v="$19 USD" strike />
+            <Row label="Bono #2: Apps Gratis" v="$15 USD" strike />
+            <Row label="Bono #3: Detox Financiero 7 Días" v="$27 USD" strike />
+          </div>
+          <div className="mt-5 pt-4 border-t" style={{ borderColor: "rgba(255,255,255,0.15)" }}>
+            <div className="flex justify-between font-semibold text-[15px]">
+              <span>VALOR TOTAL</span>
+              <span className="font-ms-num line-through opacity-70">$126 USD</span>
             </div>
           </div>
-          <div className="mt-4 pt-3 border-t" style={{ borderColor: C.border }}>
-            <div className="flex justify-between text-sm" style={{ color: C.text }}>
-              <span className="font-semibold">VALOR TOTAL:</span>
-              <span className="font-semibold">$126 USD</span>
-            </div>
-            <div
-              className="flex justify-between mt-2 font-display font-extrabold text-lg"
-              style={{ color: C.primary }}
+
+          <div className="mt-8 text-center">
+            <p className="text-[15px] line-through opacity-60">Precio normal $65 USD</p>
+            <p className="mt-2 text-[11px] font-ms-body font-bold uppercase tracking-[0.25em]" style={{ color: C.gold }}>
+              Precio hoy
+            </p>
+            <p
+              className="font-ms-num font-bold mt-1"
+              style={{
+                color: C.white,
+                fontSize: "clamp(3rem, 13vw, 3.75rem)",
+                lineHeight: 1,
+              }}
             >
-              <span>PRECIO HOY:</span>
-              <span>$5 USD</span>
-            </div>
+              $5 USD
+            </p>
+            <p className="mt-3 text-sm" style={{ color: "rgba(255,255,255,0.85)" }}>
+              Menos de lo que cuesta un café con leche
+            </p>
           </div>
-        </div>
 
-        {/* Precio + CTA combinado */}
-        <div
-          id="precio-hero"
-          className="mt-10 mx-auto max-w-md rounded-2xl px-6 py-8 text-center"
-          style={{ background: C.white, border: `1px solid ${C.border}`, boxShadow: "0 8px 30px rgba(0,0,0,0.06)" }}
-        >
-          <p className="text-[15px] line-through" style={{ color: "#666" }}>
-            Precio normal: $65 USD
-          </p>
-          <p className="mt-2 text-xs font-body font-semibold uppercase" style={{ color: C.text, letterSpacing: "2px" }}>
-            Hoy solo
-          </p>
-          <p
-            className="font-display font-extrabold mt-1"
-            style={{ color: C.primary, fontSize: "clamp(3rem, 11vw, 3.75rem)", lineHeight: 1, letterSpacing: "-0.02em" }}
-          >
-            $5 USD
-          </p>
-          <p className="mt-3 text-sm" style={{ color: C.text }}>
-            Menos de lo que cuesta un café con leche
-          </p>
-
-          <div className="mt-6">
+          <div className="mt-7">
             <Cta full>Sí, quiero mi copia ahora</Cta>
           </div>
 
-          <p className="mt-4 text-[12px]" style={{ color: "#666" }}>
+          <p className="mt-4 text-center text-[12.5px]" style={{ color: "rgba(255,255,255,0.78)" }}>
             Acceso inmediato · Pago seguro · Garantía 7 días sin preguntas
           </p>
 
           <div
-            className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px]"
-            style={{ color: C.text }}
+            className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[12.5px]"
+            style={{ color: "rgba(255,255,255,0.85)" }}
           >
             <span>+2,847 personas satisfechas</span>
             <span className="opacity-40">|</span>
@@ -871,243 +920,116 @@ function Bonuses() {
   );
 }
 
-/* =========================== 11. TESTIMONIALS =========================== */
-function Testimonials() {
-  const ts = [
-    {
-      q: '"Pensé que era otro PDF más, pero las herramientas de Google Sheets me cambiaron la vida. Por primera vez en 3 años veo claramente adónde va mi dinero. Llevo 23 días sin compras impulsivas y ahorré $180 este mes."',
-      a: "Ana M., 31 años",
-      img: testimonialAna.url,
-    },
-    {
-      q: '"Lo que más me gustó es que no me prohíbe nada. Sigo saliendo con amigos, pero ahora sé cuándo puedo y cuándo no. El módulo de ansiedad financiera me cambió: antes sufría cada vez que veía mi cuenta, hoy la reviso sin miedo."',
-      a: "Carlos R., 28 años",
-      img: testimonialCarlos.url,
-    },
-    {
-      q: '"Trabajo en finanzas y mi dinero personal era un desastre — la ironía total. El sistema es súper visual y práctico. En 3 semanas organicé todo y ya tengo mi primer fondo de emergencia de $300."',
-      a: "María José, 35 años",
-      img: testimonialMariaJose.url,
-    },
-    {
-      q: '"El bonus de apps me ahorró como $50 el primer mes. Y el detox financiero lo hice con mi novia, fue divertido y nos ayudó a los dos. Nada de teoría que no sirve, puro contenido real."',
-      a: "Roberto P., 29 años",
-      img: testimonialRoberto.url,
-    },
-    {
-      q: '"Honestamente pensé que con mi sueldo de profesora no iba a poder ahorrar nada. Los micro-retos funcionan increíble. El de $1 diario parece tonto pero en 2 meses ya tengo $78 guardados sin sentirlo."',
-      a: "Fernanda L., 26 años",
-      img: testimonialFernanda.url,
-    },
-  ];
+function Row({ label, v, strike = false }: { label: string; v: string; strike?: boolean }) {
   return (
-    <section className="py-20 md:py-24" style={{ background: C.bonusSoft }}>
-      <Reveal className="mx-auto max-w-5xl px-6">
-        <h2
-          className="text-center font-display font-bold text-3xl md:text-4xl mb-12"
-          style={{ color: C.text, letterSpacing: "-0.02em" }}
-        >
-          Lo que dice la gente que ya está adentro
-        </h2>
-
-        <div className="grid gap-5 md:grid-cols-3">
-          {ts.map((t) => (
-            <div
-              key={t.a}
-              className="rounded-xl p-6 flex flex-col"
-              style={{
-                background: C.white,
-                borderTop: `3px solid ${C.secondary}`,
-                boxShadow: "0 2px 12px rgba(76,175,80,0.12)",
-              }}
-            >
-              <div className="flex items-center gap-3">
-                <img
-                  src={t.img}
-                  alt={`Foto de ${t.a}`}
-                  width={56}
-                  height={56}
-                  loading="lazy"
-                  decoding="async"
-                  className="rounded-full object-cover"
-                  style={{ width: 56, height: 56, border: `2px solid ${C.secondary}` }}
-                />
-                <div>
-                  <p className="font-display font-semibold text-sm" style={{ color: C.text }}>
-                    {t.a}
-                  </p>
-                  <div className="text-base" style={{ color: C.accent, letterSpacing: 1 }}>
-                    ★★★★★
-                  </div>
-                </div>
-              </div>
-              <p className="mt-4 text-[14px] leading-relaxed" style={{ color: C.text }}>
-                {t.q}
-              </p>
-            </div>
-          ))}
-        </div>
-
-
-        <div className="mt-10 flex flex-col items-center gap-3">
-          <Cta>Quiero resultados como estos</Cta>
-          <p className="text-[13px] text-center" style={{ color: C.text }}>
-            Únete a más de 2,847 personas que ya recuperaron el control de su dinero.
-          </p>
-        </div>
-      </Reveal>
-    </section>
+    <div className="flex justify-between gap-2">
+      <span>{label}</span>
+      <span className={`font-ms-num ${strike ? "line-through opacity-70" : ""}`}>{v}</span>
+    </div>
   );
 }
 
-/* =========================== 12. FAQ =========================== */
+/* =========================== 13. FAQ (native <details>) =========================== */
 function Faq() {
   const items = [
-    {
-      q: "¿Esto funciona si gano muy poco?",
-      a: "Especialmente si ganas poco. Funciona desde cualquier punto de partida — lo importante es el sistema, no el monto.",
-    },
-    {
-      q: "¿Necesito conocimientos previos de finanzas?",
-      a: "Cero. Está escrito para alguien que nunca ha leído un libro de finanzas. Sin tecnicismos ni fórmulas.",
-    },
-    {
-      q: "¿Funciona para ingresos variables (freelancers, ventas)?",
-      a: "Sí. El Módulo 3 tiene una sección específica para presupuesto con ingresos que no son fijos.",
-    },
-    {
-      q: "¿Las herramientas funcionan en cualquier país de Latinoamérica?",
-      a: "Sí. Los principios son universales, los ejemplos adaptados a la realidad latinoamericana.",
-    },
-    {
-      q: "¿Cuánto tiempo necesito dedicarle?",
-      a: "30 minutos al día. Son 7 módulos — una semana si vas uno por día. Acceso de por vida, así que puedes ir a tu ritmo.",
-    },
-    {
-      q: "¿Es solo teoría o tiene herramientas prácticas?",
-      a: "Todo práctico. Cada módulo incluye plantillas y ejercicios listos para aplicar ese mismo día.",
-    },
-    {
-      q: "¿Y si ya intenté otros métodos y no funcionaron?",
-      a: "La mayoría fallan porque ignoran la parte emocional del dinero. Este sistema empieza exactamente ahí.",
-    },
+    { q: "¿Esto funciona si gano muy poco?", a: "Especialmente si ganas poco. Funciona desde cualquier punto de partida — lo importante es el sistema, no el monto." },
+    { q: "¿Necesito conocimientos previos de finanzas?", a: "Cero. Está escrito para alguien que nunca ha leído un libro de finanzas. Sin tecnicismos ni fórmulas." },
+    { q: "¿Funciona para ingresos variables (freelancers, ventas)?", a: "Sí. El Módulo 3 tiene una sección específica para presupuesto con ingresos que no son fijos." },
+    { q: "¿Las herramientas funcionan en cualquier país de Latinoamérica?", a: "Sí. Los principios son universales, los ejemplos adaptados a la realidad latinoamericana." },
+    { q: "¿Cuánto tiempo necesito dedicarle?", a: "30 minutos al día. Son 7 módulos — una semana si vas uno por día. Acceso de por vida, así que puedes ir a tu ritmo." },
+    { q: "¿Es solo teoría o tiene herramientas prácticas?", a: "Todo práctico. Cada módulo incluye plantillas y ejercicios listos para aplicar ese mismo día." },
+    { q: "¿Y si ya intenté otros métodos y no funcionaron?", a: "La mayoría fallan porque ignoran la parte emocional del dinero. Este sistema empieza exactamente ahí." },
   ];
-  const [open, setOpen] = useState<number | null>(0);
   return (
     <section className="py-20 md:py-24" style={{ background: C.bg }}>
       <Reveal className="mx-auto max-w-3xl px-6">
-        <h2
-          className="text-center font-display font-bold text-3xl md:text-4xl mb-10"
-          style={{ color: C.primary, letterSpacing: "-0.02em" }}
-        >
+        <h2 className="text-center font-ms-head font-bold text-3xl md:text-4xl mb-10" style={{ color: C.blueDark }}>
           Preguntas frecuentes
         </h2>
-        <div className="rounded-xl overflow-hidden" style={{ background: C.white, border: `1px solid ${C.border}` }}>
-          {items.map((it, i) => {
-            const isOpen = open === i;
-            return (
-              <div key={it.q} style={{ borderBottom: i < items.length - 1 ? `1px solid ${C.border}` : undefined }}>
-                <button
-                  onClick={() => setOpen(isOpen ? null : i)}
-                  className="w-full flex items-center justify-between gap-4 text-left px-5 py-4 transition-colors hover:bg-black/[0.02]"
+        <div className="space-y-3">
+          {items.map((it) => (
+            <details
+              key={it.q}
+              className="ms-faq group rounded-xl overflow-hidden"
+              style={{ background: C.white, border: `1px solid ${C.border}` }}
+            >
+              <summary
+                className="cursor-pointer list-none flex items-center justify-between gap-4 px-5 py-4 font-ms-head font-semibold text-[15px] md:text-base"
+                style={{ color: C.text }}
+              >
+                <span className="group-open:text-white" style={{ transition: "color .25s ease" }}>
+                  {it.q}
+                </span>
+                <span
+                  aria-hidden
+                  className="flex-shrink-0 text-xl transition-transform duration-300 group-open:rotate-180"
+                  style={{ color: C.blue }}
                 >
-                  <span className="font-display font-semibold text-[15px] md:text-base" style={{ color: C.text }}>
-                    {it.q}
-                  </span>
-                  <span
-                    aria-hidden
-                    className="flex-shrink-0 text-xl transition-transform duration-300"
-                    style={{
-                      color: C.accent,
-                      transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
-                    }}
-                  >
-                    ▾
-                  </span>
-                </button>
-                <div
-                  className="overflow-hidden transition-all duration-300 ease-out"
-                  style={{
-                    maxHeight: isOpen ? 400 : 0,
-                    opacity: isOpen ? 1 : 0,
-                  }}
-                >
-                  <p className="px-5 pb-5 text-[14px] md:text-[15px] leading-relaxed" style={{ color: C.text }}>
-                    {it.a}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
+                  ▾
+                </span>
+              </summary>
+              <div className="px-5 pb-5 pt-1 text-[14px] md:text-[15px] leading-relaxed">{it.a}</div>
+              <style>{`
+                .ms-faq[open] > summary { background: ${C.blue}; color: #fff; }
+                .ms-faq[open] > summary span:last-child { color: #fff; }
+              `}</style>
+            </details>
+          ))}
         </div>
       </Reveal>
     </section>
   );
 }
 
-/* =========================== 13. PRICING =========================== */
-function Pricing() {
+/* =========================== 14. INVESTMENT =========================== */
+function Investment() {
   return (
     <section className="py-20 md:py-24" style={{ background: C.white }}>
       <Reveal className="mx-auto max-w-xl px-6">
         <div
-          className="rounded-[20px] p-8 md:p-10 text-center"
-          style={{ background: C.white, boxShadow: "0 4px 40px rgba(33,150,243,0.12)" }}
+          className="rounded-2xl p-8 md:p-10 text-center"
+          style={{
+            background: C.white,
+            border: `1px solid ${C.border}`,
+            boxShadow: "0 4px 40px rgba(33,150,243,0.10)",
+          }}
         >
-          <p
-            className="font-display font-semibold text-xs uppercase"
-            style={{ color: C.accent, letterSpacing: "2px" }}
-          >
+          <p className="font-ms-body font-semibold text-xs uppercase" style={{ color: C.red, letterSpacing: "2px" }}>
             OFERTA DE LANZAMIENTO
           </p>
-          <h2
-            className="mt-3 font-display font-extrabold text-3xl md:text-4xl"
-            style={{ color: C.text, letterSpacing: "-0.02em" }}
-          >
+          <h2 className="mt-3 font-ms-head font-extrabold text-3xl md:text-4xl" style={{ color: C.text }}>
             La inversión
           </h2>
 
-          <div className="mt-5 space-y-3 text-left text-[15px] leading-relaxed" style={{ color: C.text }}>
-            <p>
-              Otros cursos de finanzas cobran entre $200 y $500. Y sí, el contenido de este
-              sistema vale ese precio.
-            </p>
-            <p>
-              Pero sé que si necesitas organizar tu dinero, probablemente no tienes ese extra
-              tirado por ahí.
-            </p>
+          <div className="mt-5 space-y-3 text-left text-[15px] leading-relaxed">
+            <p>Otros cursos de finanzas cobran entre $200 y $500. Y sí, el contenido de este sistema vale ese precio.</p>
+            <p>Pero sé que si necesitas organizar tu dinero, probablemente no tienes ese extra tirado por ahí.</p>
           </div>
 
           <div className="mt-8">
-            <p className="text-lg line-through" style={{ color: "rgba(33,33,33,0.40)" }}>
-              $65 USD
-            </p>
+            <p className="text-lg line-through" style={{ color: "rgba(33,33,33,0.40)" }}>$65 USD</p>
             <p
-              className="font-display font-extrabold mt-1"
-              style={{ color: C.primary, fontSize: "clamp(3.5rem, 14vw, 4.5rem)", lineHeight: 1, letterSpacing: "-0.02em" }}
+              className="font-ms-num font-bold mt-1"
+              style={{ color: C.blueDark, fontSize: "clamp(3.5rem, 14vw, 4.5rem)", lineHeight: 1 }}
             >
               $5 USD
             </p>
-            <p className="mt-3 text-sm" style={{ color: C.text }}>
-              Menos de lo que cuesta un café con leche.
-            </p>
+            <p className="mt-3 text-sm">Menos de lo que cuesta un café con leche.</p>
           </div>
 
           <div className="mt-8">
             <Cta full>Acceso inmediato por $5 USD</Cta>
-            <p className="mt-3 text-[13px]" style={{ color: C.text }}>
-              Pago único · Garantía 7 días · Acceso de por vida
-            </p>
+            <p className="mt-3 text-[13px]">Pago único · Garantía 7 días · Acceso de por vida</p>
           </div>
 
           <div
             className="mt-8 rounded-lg p-4 text-left text-[13px] leading-relaxed flex gap-3"
-            style={{ background: "#FFEBEE", border: `1px solid ${C.accent}` }}
+            style={{ background: "#FFF8E1", border: `1px solid ${C.gold}` }}
           >
-            <span style={{ color: C.accent }}>⚠️</span>
-            <span style={{ color: C.text }}>
-              <strong>Precio temporal:</strong> una vez que complete esta etapa de
-              validación, el precio sube a $35 USD y no baja.
+            <span>⚠️</span>
+            <span>
+              <strong>Precio temporal:</strong> una vez que complete esta etapa de validación, el precio
+              sube a $35 USD y no baja.
             </span>
           </div>
         </div>
@@ -1116,51 +1038,48 @@ function Pricing() {
   );
 }
 
-/* =========================== 14. GUARANTEE =========================== */
+/* =========================== 15. GUARANTEE =========================== */
 function Guarantee() {
   return (
     <section className="py-20 md:py-24" style={{ background: C.bg }}>
       <Reveal className="mx-auto max-w-2xl px-6">
         <div
-          className="rounded-[20px] p-8 md:p-10 text-center"
+          className="rounded-2xl p-8 md:p-10 text-center"
           style={{
             background: C.white,
-            border: `1px solid ${C.accent}`,
-            boxShadow: "0 4px 24px rgba(229,57,53,0.10)",
+            border: `2px solid ${C.gold}`,
+            boxShadow: "0 4px 24px rgba(212,175,55,0.18)",
           }}
         >
           <div className="flex justify-center mb-6">
             <div
-              className="flex flex-col items-center justify-center rounded-full text-center font-display font-bold"
+              className="flex flex-col items-center justify-center rounded-full text-center font-ms-head font-bold"
               style={{
-                width: 130,
-                height: 130,
-                border: `3px solid ${C.accent}`,
-                background: C.white,
-                color: C.accent,
+                width: 140,
+                height: 140,
+                background: `radial-gradient(circle at 30% 30%, #F2D77A, ${C.gold} 70%)`,
+                color: "#3A2D00",
+                boxShadow: "0 6px 16px rgba(212,175,55,0.35)",
                 lineHeight: 1.1,
               }}
             >
-              <span className="text-[10px] tracking-widest">GARANTÍA</span>
-              <span className="text-[12px] mt-1 px-2">TRANQUILIDAD<br />TOTAL</span>
+              <span className="text-[9px] tracking-widest">GARANTÍA</span>
+              <span className="text-[11px] mt-1 px-2">TRANQUILIDAD<br />TOTAL</span>
               <span className="text-base mt-1">7 DÍAS</span>
             </div>
           </div>
-          <h2
-            className="font-display font-bold text-2xl md:text-[26px]"
-            style={{ color: C.text, letterSpacing: "-0.02em" }}
-          >
+          <h2 className="font-ms-head font-bold text-2xl md:text-[26px]" style={{ color: C.text }}>
             Garantía "Tranquilidad Total" — 7 días
           </h2>
-          <div className="mt-5 space-y-4 text-left text-[15px] leading-relaxed" style={{ color: C.text }}>
+          <div className="mt-5 space-y-4 text-left text-[15px] leading-relaxed">
             <p>
-              Prueba todo el sistema completo durante 7 días. Si no ves claridad en tus
-              gastos, no sientes que funciona para ti, o simplemente no es lo que esperabas —
-              escríbeme y te devuelvo el 100% de tu dinero.
+              Prueba todo el sistema completo durante 7 días. Si no ves claridad en tus gastos, no
+              sientes que funciona para ti, o simplemente no es lo que esperabas — escríbeme a{" "}
+              <strong>Winningmetodos@gmail.com</strong> y te devuelvo el 100% de tu dinero.
             </p>
             <p>
-              Sin preguntas. Sin trámites. Solo escribe <strong>"reembolso"</strong> y te
-              proceso el pago ese mismo día.
+              Sin preguntas. Sin trámites. Solo escribe <strong>"reembolso"</strong> y te proceso el
+              pago ese mismo día.
             </p>
           </div>
         </div>
@@ -1169,33 +1088,33 @@ function Guarantee() {
   );
 }
 
-/* =========================== 15. FINAL CTA =========================== */
+/* =========================== 16. FINAL CTA =========================== */
 function FinalCta() {
   return (
-    <section className="py-20 md:py-24" style={{ background: C.primary, color: C.white }}>
+    <section
+      className="py-20 md:py-24"
+      style={{ background: `linear-gradient(180deg, ${C.blue}, ${C.blueDark})`, color: C.white }}
+    >
       <Reveal className="mx-auto max-w-3xl px-6 text-center">
         <h2
-          className="font-display font-black"
+          className="font-ms-head font-extrabold text-white"
           style={{ fontSize: "clamp(2rem, 6vw, 2.75rem)", letterSpacing: "-0.02em", lineHeight: 1.05 }}
         >
           ¿Listo para dejar el
           <br />
           caos financiero atrás?
         </h2>
-        <p className="mt-5 text-base md:text-lg" style={{ color: "rgba(255,255,255,0.85)" }}>
-          Si llegaste hasta aquí, es porque realmente quieres cambiar tu situación
-          financiera. Y eso ya te pone por delante del 80% de la gente.
+        <p className="mt-5 text-[15px] md:text-lg" style={{ color: "rgba(255,255,255,0.88)" }}>
+          Si llegaste hasta aquí, es porque realmente quieres cambiar tu situación financiera. Y eso
+          ya te pone por delante del 80% de la gente.
         </p>
 
         <div
-          className="mt-10 grid gap-5 md:grid-cols-2 rounded-xl p-6 md:p-8 text-left"
-          style={{ background: "rgba(255,255,255,0.10)" }}
+          className="mt-10 grid gap-5 md:grid-cols-2 rounded-2xl p-6 md:p-8 text-left"
+          style={{ background: "rgba(255,255,255,0.10)", border: "1px solid rgba(255,255,255,0.15)" }}
         >
           <div>
-            <p
-              className="font-display font-semibold text-xs uppercase mb-4"
-              style={{ color: C.accent, letterSpacing: "2px" }}
-            >
+            <p className="font-ms-body font-bold text-xs uppercase mb-4" style={{ color: "#FFCDD2", letterSpacing: "2px" }}>
               YA NO MÁS
             </p>
             <ul className="space-y-2.5 text-[15px] text-white">
@@ -1207,17 +1126,14 @@ function FinalCta() {
                 "Vivir al día sin saber por qué",
               ].map((t) => (
                 <li key={t} className="flex gap-2">
-                  <span style={{ color: C.accent }}>✗</span>
+                  <span style={{ color: C.red }}>✕</span>
                   <span>{t}</span>
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <p
-              className="font-display font-semibold text-xs uppercase mb-4"
-              style={{ color: C.secondary, letterSpacing: "2px" }}
-            >
+            <p className="font-ms-body font-bold text-xs uppercase mb-4" style={{ color: "#C8E6C9", letterSpacing: "2px" }}>
               ES MOMENTO DE TENER
             </p>
             <ul className="space-y-2.5 text-[15px] text-white">
@@ -1229,7 +1145,7 @@ function FinalCta() {
                 "Herramientas que sí vas a usar",
               ].map((t) => (
                 <li key={t} className="flex gap-2">
-                  <span style={{ color: C.secondary }}>✓</span>
+                  <span style={{ color: "#A5D6A7" }}>✓</span>
                   <span>{t}</span>
                 </li>
               ))}
@@ -1237,15 +1153,15 @@ function FinalCta() {
           </div>
         </div>
 
-        <p className="mt-10 text-base md:text-lg" style={{ color: "rgba(255,255,255,0.85)" }}>
+        <p className="mt-10 text-[15px] md:text-lg" style={{ color: "rgba(255,255,255,0.88)" }}>
           Puedes seguir esperando que mágicamente se solucione...
           <br />
           o puedes invertir $5 en el sistema que ya ayudó a 2,847 personas a salir del caos.
         </p>
 
-        <div className="mt-8 flex flex-col items-center gap-3">
-          <Cta pulse anchor>Quiero acceso inmediato · $5 USD</Cta>
-          <p className="text-[13px]" style={{ color: "rgba(255,255,255,0.70)" }}>
+        <div className="mt-8 mx-auto max-w-md flex flex-col items-center gap-3">
+          <Cta full>Quiero acceso inmediato · $5 USD</Cta>
+          <p className="text-[13px]" style={{ color: "rgba(255,255,255,0.78)" }}>
             Acceso inmediato · Garantía 7 días sin preguntas · Solo $5 USD
           </p>
         </div>
@@ -1259,10 +1175,13 @@ function Footer() {
   return (
     <footer className="py-12 px-6" style={{ background: C.text, color: C.white }}>
       <div className="mx-auto max-w-3xl text-center space-y-4">
-        <p className="font-display font-bold text-lg">MODO SOBREVIVIR 2026</p>
+        <p className="font-ms-head font-bold text-lg">MODO SOBREVIVIR 2026</p>
         <p className="text-[13px] leading-relaxed" style={{ color: "rgba(255,255,255,0.60)" }}>
-          Los resultados individuales pueden variar. Este ebook provee educación financiera
-          general, no asesoría financiera profesional.
+          Los resultados individuales pueden variar. Este ebook provee educación financiera general,
+          no asesoría financiera profesional.
+        </p>
+        <p className="text-[13px]" style={{ color: "rgba(255,255,255,0.70)" }}>
+          Soporte: <strong>Winningmetodos@gmail.com</strong>
         </p>
         <p className="text-[12px]" style={{ color: "rgba(255,255,255,0.50)" }}>
           <a href="#" className="hover:underline">Política de privacidad</a> ·{" "}
