@@ -225,18 +225,11 @@ function Hero() {
           }}
         >
           Aprende a organizar tu dinero y deja de llegar ajustado{" "}
-          <span
-            style={{
-              color: C.blue,
-              textDecoration: "underline",
-              textDecorationColor: C.blue,
-              textUnderlineOffset: "6px",
-              textDecorationThickness: "3px",
-            }}
-          >
+          <span style={{ color: C.blue }}>
             a fin de mes, incluso si tu sueldo no aumenta.
           </span>
         </h1>
+
 
 
         {/* Subheadline */}
