@@ -129,6 +129,8 @@ export function ModoSobrevivirLanding() {
       className="min-h-screen font-ms-body overflow-x-hidden"
       style={{ background: C.bg, color: C.text }}
     >
+      <UrgencyBar />
+      <div className="h-10" aria-hidden />
       <Hero />
       <Pain />
       <Stats />
@@ -149,6 +151,51 @@ export function ModoSobrevivirLanding() {
   );
 }
 
+/* =========================== 1. URGENCY BAR (rotating) =========================== */
+function UrgencyBar() {
+  const messages = [
+    { icon: "🔥", text: "92% de descuento por tiempo limitado" },
+    { icon: "↩", text: "Garantía de 7 días · Compra 100% segura" },
+    { icon: "⚡", text: "Acceso inmediato tras el pago" },
+    { icon: "💳", text: "De $65 USD por apenas $5 USD" },
+  ];
+  const [idx, setIdx] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setIdx((i) => (i + 1) % messages.length), 4000);
+    return () => clearInterval(id);
+  }, [messages.length]);
+  return (
+    <div
+      className="fixed top-0 left-0 right-0 z-[9999] text-white overflow-hidden flex items-center justify-center"
+      style={{ background: C.red, height: 44 }}
+    >
+      <div className="relative w-full max-w-4xl mx-auto px-4 h-full flex items-center justify-center">
+        {messages.map((m, i) => (
+          <div
+            key={i}
+            className="absolute inset-0 flex items-center justify-center gap-2 px-4"
+            style={{
+              opacity: i === idx ? 1 : 0,
+              transform: i === idx ? "translateY(0)" : "translateY(12px)",
+              transition: "opacity .3s ease-out, transform .3s cubic-bezier(.2,.8,.2,1)",
+              pointerEvents: "none",
+            }}
+          >
+            <span className="text-lg sm:text-xl" aria-hidden>{m.icon}</span>
+            <span
+              className="font-ms-head font-bold uppercase tracking-wide text-center"
+              style={{ fontSize: "clamp(13px, 3.6vw, 17px)", letterSpacing: "0.02em" }}
+            >
+              {m.text}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+
 
 /* =========================== 2. HERO =========================== */
 function Hero() {
@@ -164,15 +211,6 @@ function Hero() {
       style={{ background: `linear-gradient(180deg, ${C.blue} 0%, ${C.blueDark} 100%)`, color: C.white }}
     >
       <div className="mx-auto max-w-4xl px-5 text-center">
-        <div
-          className="inline-block rounded-full px-4 py-1.5 mb-6 text-[12px] sm:text-[13px] font-ms-body font-semibold"
-          style={{ background: "rgba(255,255,255,0.14)", border: "1px solid rgba(255,255,255,0.25)" }}
-        >
-          De <span className="line-through opacity-70">$65 USD</span> por apenas{" "}
-          <span className="font-ms-num font-bold" style={{ color: C.gold }}>$5 USD</span>
-          <span className="opacity-80"> · (expira en breve)</span>
-        </div>
-
         <h1
           className="font-ms-head font-extrabold"
           style={{
