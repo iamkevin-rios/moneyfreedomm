@@ -1160,7 +1160,7 @@ function FinalCta() {
         </p>
 
         <div className="mt-8 mx-auto max-w-md flex flex-col items-center gap-3">
-          <Cta full>Quiero acceso inmediato · $5 USD</Cta>
+          <Cta full anchor>Quiero acceso inmediato · $5 USD</Cta>
           <p className="text-[13px]" style={{ color: "rgba(255,255,255,0.78)" }}>
             Acceso inmediato · Garantía 7 días sin preguntas · Solo $5 USD
           </p>
