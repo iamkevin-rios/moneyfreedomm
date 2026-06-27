@@ -10,6 +10,8 @@ import testimonialCarlos from "@/assets/testimonial-carlos.webp.asset.json";
 import testimonialMariaJose from "@/assets/testimonial-maria-jose.webp.asset.json";
 import testimonialRoberto from "@/assets/testimonial-roberto.webp.asset.json";
 import testimonialFernanda from "@/assets/testimonial-fernanda.webp.asset.json";
+import garantiaBadgesAsset from "@/assets/garantia-badges.png.asset.json";
+const garantiaBadges = garantiaBadgesAsset.url;
 
 /* =========================================================================
    MODO SOBREVIVIR 2026 — Landing v3
@@ -1049,7 +1051,23 @@ function Guarantee() {
           <h2 className="font-ms-head font-bold text-2xl md:text-[26px]" style={{ color: C.text }}>
             Garantía "Tranquilidad Total" — 7 días
           </h2>
-          <div className="mt-5 space-y-4 text-left text-[15px] leading-relaxed">
+
+          <div className="mt-8">
+            <p
+              className="font-ms-head font-extrabold uppercase tracking-wide text-xl md:text-2xl mb-5"
+              style={{ color: C.text }}
+            >
+              Tu compra es 100% segura
+            </p>
+            <img
+              src={garantiaBadges}
+              alt="100% compra segura · 7 días de garantía · sello de calidad satisfacción garantizada"
+              loading="lazy"
+              className="mx-auto w-full max-w-xl h-auto drop-shadow-lg"
+            />
+          </div>
+
+          <div className="mt-6 space-y-4 text-left text-[15px] leading-relaxed">
             <p>
               Prueba todo el sistema completo durante 7 días. Si no ves claridad en tus gastos, no
               sientes que funciona para ti, o simplemente no es lo que esperabas — escríbeme a{" "}
