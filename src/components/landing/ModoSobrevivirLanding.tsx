@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import heroMockupAsset from "@/assets/hero-rompe-ciclo.webp.asset.json";
 const heroMockup = heroMockupAsset.url;
-import billeteraComparaciones from "@/assets/billetera-comparaciones.png";
+
 import bono1Img from "@/assets/bono-1-comidas.webp";
 import bono2Img from "@/assets/bono-2-apps.webp";
 import bono3Img from "@/assets/bono-3-detox.webp";
