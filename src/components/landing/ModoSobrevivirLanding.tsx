@@ -137,6 +137,7 @@ export function ModoSobrevivirLanding() {
       <UrgencyBar />
       <div className="h-10" aria-hidden />
       <Hero />
+      <TrustLogos />
       <Pain />
       <Stats />
       <Agitation />
