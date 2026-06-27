@@ -409,14 +409,8 @@ function Agitation() {
             Necesitas un sistema hecho para nuestra realidad.
           </p>
 
-          <div className="flex justify-center pt-6">
-            <img
-              src={billeteraComparaciones}
-              alt="Caos vs. control de tu dinero"
-              className="w-full max-w-sm rounded-2xl shadow-2xl"
-              loading="lazy"
-            />
-          </div>
+
+
         </div>
       </Reveal>
     </section>
