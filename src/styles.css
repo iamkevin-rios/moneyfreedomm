@@ -66,6 +66,44 @@ html {
 
 .font-display { font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.01em; }
 .font-body { font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; }
+.font-ms-head { font-family: 'Sora', ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.02em; }
+.font-ms-body { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+.font-ms-num { font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif; }
+
+@keyframes ms-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.ms-marquee-track { animation: ms-marquee 26s linear infinite; }
+.ms-marquee-slow { animation: ms-marquee 30s linear infinite; }
+.ms-marquee-pause:hover .ms-marquee-track,
+.ms-marquee-pause:hover .ms-marquee-slow { animation-play-state: paused; }
+
+@keyframes ms-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.025); }
+}
+.ms-cta {
+  background: #E53935;
+  color: #fff;
+  box-shadow: 0 6px 0 0 #B71C1C, 0 10px 22px rgba(229,57,53,0.35);
+  animation: ms-pulse 2.2s ease-in-out infinite;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.ms-cta:hover { background: #d32f2f; }
+.ms-cta:active {
+  transform: translateY(2px) scale(0.99);
+  box-shadow: 0 2px 0 0 #B71C1C, 0 4px 10px rgba(229,57,53,0.25);
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ms-cta, .ms-marquee-track, .ms-marquee-slow { animation: none !important; }
+}
+.ms-fade-edges {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.font-body { font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; }
 
 @keyframes cta-pulse {
   0%, 100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.5); }
