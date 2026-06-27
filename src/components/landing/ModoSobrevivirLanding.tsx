@@ -10,7 +10,7 @@ import testimonialCarlos from "@/assets/testimonial-carlos.webp.asset.json";
 import testimonialMariaJose from "@/assets/testimonial-maria-jose.webp.asset.json";
 import testimonialRoberto from "@/assets/testimonial-roberto.webp.asset.json";
 import testimonialFernanda from "@/assets/testimonial-fernanda.webp.asset.json";
-import garantiaBadgesAsset from "@/assets/garantia-badges.png.asset.json";
+import garantiaBadgesAsset from "@/assets/garantia-badges-nuevo.webp.asset.json";
 const garantiaBadges = garantiaBadgesAsset.url;
 
 /* =========================================================================
@@ -1021,53 +1021,30 @@ function Investment() {
 /* =========================== 15. GUARANTEE =========================== */
 function Guarantee() {
   return (
-    <section className="py-20 md:py-24" style={{ background: C.bg }}>
+    <section className="py-14 md:py-20" style={{ background: C.bg }}>
       <Reveal className="mx-auto max-w-2xl px-6">
         <div
-          className="rounded-2xl p-8 md:p-10 text-center"
+          className="rounded-2xl p-6 md:p-8 text-center"
           style={{
             background: C.white,
             border: `2px solid ${C.gold}`,
             boxShadow: "0 4px 24px rgba(212,175,55,0.18)",
           }}
         >
-          <div className="flex justify-center mb-6">
-            <div
-              className="flex flex-col items-center justify-center rounded-full text-center font-ms-head font-bold"
-              style={{
-                width: 140,
-                height: 140,
-                background: `radial-gradient(circle at 30% 30%, #F2D77A, ${C.gold} 70%)`,
-                color: "#3A2D00",
-                boxShadow: "0 6px 16px rgba(212,175,55,0.35)",
-                lineHeight: 1.1,
-              }}
-            >
-              <span className="text-[9px] tracking-widest">GARANTÍA</span>
-              <span className="text-[11px] mt-1 px-2">TRANQUILIDAD<br />TOTAL</span>
-              <span className="text-base mt-1">7 DÍAS</span>
-            </div>
-          </div>
-          <h2 className="font-ms-head font-bold text-2xl md:text-[26px]" style={{ color: C.text }}>
+          <h2 className="font-ms-head font-bold text-xl md:text-2xl" style={{ color: C.text }}>
             Garantía "Tranquilidad Total" — 7 días
           </h2>
 
-          <div className="mt-8">
-            <p
-              className="font-ms-head font-extrabold uppercase tracking-wide text-xl md:text-2xl mb-5"
-              style={{ color: C.text }}
-            >
-              Tu compra es 100% segura
-            </p>
-            <img
-              src={garantiaBadges}
-              alt="100% compra segura · 7 días de garantía · sello de calidad satisfacción garantizada"
-              loading="lazy"
-              className="mx-auto w-full max-w-xl h-auto drop-shadow-lg"
-            />
-          </div>
+          <img
+            src={garantiaBadges}
+            alt="Tu compra es 100% segura · 7 días de garantía · sello de calidad satisfacción garantizada"
+            loading="lazy"
+            width={620}
+            height={284}
+            className="mx-auto mt-4 w-full max-w-xl h-auto drop-shadow-lg"
+          />
 
-          <div className="mt-6 space-y-4 text-left text-[15px] leading-relaxed">
+          <div className="mt-5 space-y-4 text-left text-[15px] leading-relaxed">
             <p>
               Prueba todo el sistema completo durante 7 días. Si no ves claridad en tus gastos, no
               sientes que funciona para ti, o simplemente no es lo que esperabas — escríbeme a{" "}
