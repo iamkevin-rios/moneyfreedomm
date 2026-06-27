@@ -296,6 +296,34 @@ function Hero() {
   );
 }
 
+/* =========================== 2.5 TRUST LOGOS MARQUEE =========================== */
+function TrustLogos() {
+  const items = [...RESPALDO_LOGOS, ...RESPALDO_LOGOS, ...RESPALDO_LOGOS];
+  return (
+    <section className="py-10 md:py-14" style={{ background: C.bg }}>
+      <p
+        className="text-center font-ms-body text-xs md:text-sm uppercase tracking-[0.18em] mb-6"
+        style={{ color: "#6B7280", letterSpacing: "0.18em" }}
+      >
+        Respaldado por principios de instituciones financieras reconocidas
+      </p>
+      <div className="ms-fade-edges overflow-hidden">
+        <div className="ms-marquee-slow flex items-center gap-12 md:gap-20 px-4" style={{ width: "max-content" }}>
+          {items.map((src, i) => (
+            <img
+              key={i}
+              src={src}
+              alt="Logo institución financiera"
+              loading="lazy"
+              className="h-12 md:h-16 w-auto object-contain opacity-90 hover:opacity-100 transition-opacity"
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 
 /* =========================== 3. PAIN =========================== */
 function Pain() {
