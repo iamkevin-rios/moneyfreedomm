@@ -107,22 +107,19 @@ function Cta({
   children,
   full = false,
   anchor = false,
+  lead = false,
   className = "",
 }: {
   children: ReactNode;
   full?: boolean;
   anchor?: boolean;
+  lead?: boolean;
   className?: string;
 }) {
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     const label = typeof children === "string" ? children : "CTA";
-    trackPixel("Lead", { content_name: label });
-    if (!anchor) {
-      trackPixel("InitiateCheckout", {
-        content_name: label,
-        value: 5,
-        currency: "USD",
-      });
+    if (lead) {
+      trackPixel("Lead", { content_name: label });
     }
     if (anchor) scrollToPrecio(e);
   };
@@ -142,6 +139,7 @@ function Cta({
 }
 
 
+
 /* =========================== LANDING =========================== */
 export function ModoSobrevivirLanding() {
   useEffect(() => {
@@ -152,7 +150,7 @@ export function ModoSobrevivirLanding() {
       currency: "USD",
     });
 
-    const marks = { 25: false, 50: false, 75: false, 100: false };
+    const marks = { 50: false, 75: false, 100: false };
     const onScroll = () => {
       const h = document.documentElement.scrollHeight - window.innerHeight;
       if (h <= 0) return;
@@ -320,7 +318,7 @@ function Hero() {
 
         {/* CTA */}
         <div className="mt-6">
-          <Cta full anchor>Quiero entrar ahora mismo</Cta>
+          <Cta full anchor lead>Quiero entrar ahora mismo</Cta>
         </div>
 
         <p className="mt-3 text-[12px]" style={{ color: "#666" }}>
