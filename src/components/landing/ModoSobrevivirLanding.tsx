@@ -200,103 +200,74 @@ function UrgencyBar() {
 
 /* =========================== 2. HERO =========================== */
 function Hero() {
-  const bullets = [
-    "Implementable este mismo fin de semana",
-    "Sin fórmulas complicadas ni hojas de Excel",
-    "Funciona aunque ganes poco o tengas ingresos variables",
-    "Solo 30 minutos al día para ver los primeros resultados",
-  ];
   return (
-    <section
-      className="py-14 md:py-20"
-      style={{ background: `linear-gradient(180deg, ${C.blue} 0%, ${C.blueDark} 100%)`, color: C.white }}
-    >
-      <div className="mx-auto max-w-4xl px-5 text-center">
+    <section className="pt-8 pb-12 md:pt-12 md:pb-16" style={{ background: C.bg, color: C.text }}>
+      <div className="mx-auto max-w-xl px-5 text-center">
+        {/* Stars */}
+        <div className="flex justify-center gap-1 text-xl" style={{ color: C.gold }} aria-label="5 estrellas">
+          {"★★★★★".split("").map((s, i) => (
+            <span key={i}>{s}</span>
+          ))}
+        </div>
+
+        {/* Headline */}
         <h1
-          className="font-ms-head font-extrabold"
+          className="mt-3 font-ms-head font-extrabold"
           style={{
-            fontSize: "clamp(1.7rem, 5.2vw, 2.75rem)",
-            lineHeight: 1.12,
+            color: C.red,
+            fontSize: "clamp(1.5rem, 6vw, 2.4rem)",
+            lineHeight: 1.15,
             letterSpacing: "-0.02em",
           }}
         >
-          Deja de preocuparte por hacia dónde va tu dinero y aprende a controlarlo aunque ganes poco
+          Aprende a organizar tu dinero y deja de llegar ajustado a fin de mes, incluso si tu sueldo no aumenta.
         </h1>
 
-        <p
-          className="mx-auto mt-5 max-w-xl text-[15px] sm:text-[17px] leading-relaxed"
-          style={{ color: "rgba(255,255,255,0.92)" }}
-        >
-          Un método simple para organizar lo que ganas, controlar en qué lo gastas y empezar a
-          ahorrar sin necesitar ganar más.
-        </p>
-
-        <div className="mt-8">
-          <img
-            src={heroMockup}
-            alt="Rompe el ciclo de quedarte sin dinero"
-            width={1100}
-            height={619}
-            className="mx-auto w-full max-w-md sm:max-w-lg rounded-2xl shadow-2xl"
-            loading="eager"
-            decoding="async"
-            fetchPriority="high"
-          />
-        </div>
-
-        <ul className="mt-8 grid gap-2.5 max-w-md mx-auto text-left">
-          {bullets.map((t) => (
-            <li key={t} className="flex items-start gap-3 text-[14px] sm:text-[15px]">
-              <span
-                className="mt-0.5 flex-shrink-0 inline-flex h-5 w-5 items-center justify-center rounded-full font-bold text-[12px] text-white"
-                style={{ background: C.green }}
-              >
-                ✓
-              </span>
-              <span>{t}</span>
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-10 mx-auto max-w-md">
-          <Cta full anchor>Sí, quiero ahorrar todos los meses</Cta>
-        </div>
-
-        <p className="mt-5 text-[13px] sm:text-sm" style={{ color: "rgba(255,255,255,0.85)" }}>
-          🔒 Pago seguro &nbsp;·&nbsp; ⚡ Acceso inmediato
+        {/* Subheadline */}
+        <p className="mt-4 text-[14px] sm:text-[15px] leading-relaxed" style={{ color: "#555" }}>
+          La forma más simple de controlar tus ingresos y gastos, usada por miles de personas para
+          dejar de vivir al día sin importar cuánto ganen.
         </p>
 
         {/* Día 1 vs Día 15 */}
-        <div className="mt-10 grid grid-cols-2 gap-3 max-w-md mx-auto">
+        <div className="mt-6 grid grid-cols-2 gap-3">
           <div
-            className="rounded-xl p-4 text-left"
-            style={{ background: "rgba(76,175,80,0.18)", border: "1px solid rgba(76,175,80,0.45)" }}
+            className="rounded-xl p-3 text-left"
+            style={{ background: "#E8F5E9", border: `1px solid ${C.green}` }}
           >
-            <p className="text-[11px] uppercase font-ms-body font-bold tracking-widest" style={{ color: "#A5E5A8" }}>
-              Día 1 del mes
+            <p className="text-[10px] uppercase font-bold tracking-widest" style={{ color: C.green }}>
+              Día 1
             </p>
-            <p className="mt-2 text-2xl">😎</p>
-            <p className="mt-1 text-[13px]" style={{ color: "rgba(255,255,255,0.9)" }}>
-              "Tengo todo controlado"
+            <p className="mt-1 text-[12px] leading-snug" style={{ color: C.text }}>
+              "Cobré, todo bajo control. Este mes sí ahorro."
             </p>
           </div>
           <div
-            className="rounded-xl p-4 text-left"
-            style={{ background: "rgba(229,57,53,0.18)", border: "1px solid rgba(229,57,53,0.45)" }}
+            className="rounded-xl p-3 text-left"
+            style={{ background: "#FFEBEE", border: `1px solid ${C.red}` }}
           >
-            <p className="text-[11px] uppercase font-ms-body font-bold tracking-widest" style={{ color: "#FFA8A6" }}>
-              Día 15 del mes
+            <p className="text-[10px] uppercase font-bold tracking-widest" style={{ color: C.red }}>
+              Día 15
             </p>
-            <p className="mt-2 text-2xl">😩</p>
-            <p className="mt-1 text-[13px]" style={{ color: "rgba(255,255,255,0.9)" }}>
-              "¿Otra vez sin plata?"
+            <p className="mt-1 text-[12px] leading-snug" style={{ color: C.text }}>
+              "Otra vez sin plata. Y faltan 15 días para cobrar."
             </p>
           </div>
         </div>
+
+        {/* CTA */}
+        <div className="mt-6">
+          <Cta full anchor>Quiero entrar ahora mismo</Cta>
+        </div>
+
+        <p className="mt-3 text-[12px]" style={{ color: "#666" }}>
+          ⭐ +2,847 personas · 🔒 Pago 100% seguro
+        </p>
       </div>
     </section>
   );
 }
+
 
 /* =========================== 3. PAIN =========================== */
 function Pain() {
