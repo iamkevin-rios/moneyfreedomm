@@ -10,6 +10,8 @@ import testimonialCarlos from "@/assets/testimonial-carlos.webp.asset.json";
 import testimonialMariaJose from "@/assets/testimonial-maria-jose.webp.asset.json";
 import testimonialRoberto from "@/assets/testimonial-roberto.webp.asset.json";
 import testimonialFernanda from "@/assets/testimonial-fernanda.webp.asset.json";
+import garantiaBadgesAsset from "@/assets/garantia-badges.png.asset.json";
+const garantiaBadges = garantiaBadgesAsset.url;
 
 /* =========================================================================
    MODO SOBREVIVIR 2026 — Landing v3
