@@ -47,11 +47,22 @@ const C = {
 };
 
 /* ---------------------------- helpers ---------------------------- */
+function trackPixel(event: string, params?: Record<string, any>) {
+  if (typeof window !== "undefined" && (window as any).fbq) {
+    (window as any).fbq("track", event, params);
+  }
+}
+function trackPixelCustom(event: string, params?: Record<string, any>) {
+  if (typeof window !== "undefined" && (window as any).fbq) {
+    (window as any).fbq("trackCustom", event, params);
+  }
+}
 function scrollToPrecio(e?: React.MouseEvent) {
   e?.preventDefault();
   const el = document.getElementById("precio-hero");
   if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
+
 
 function useReveal<T extends HTMLElement>() {
   const ref = useRef<T>(null);
@@ -105,15 +116,13 @@ function Cta({
 }) {
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     const label = typeof children === "string" ? children : "CTA";
-    if (typeof window !== "undefined" && (window as any).fbq) {
-      (window as any).fbq("track", "Lead", { content_name: label });
-      if (!anchor) {
-        (window as any).fbq("track", "InitiateCheckout", {
-          content_name: label,
-          value: 5,
-          currency: "USD",
-        });
-      }
+    trackPixel("Lead", { content_name: label });
+    if (!anchor) {
+      trackPixel("InitiateCheckout", {
+        content_name: label,
+        value: 5,
+        currency: "USD",
+      });
     }
     if (anchor) scrollToPrecio(e);
   };
@@ -132,8 +141,33 @@ function Cta({
   );
 }
 
+
 /* =========================== LANDING =========================== */
 export function ModoSobrevivirLanding() {
+  useEffect(() => {
+    trackPixel("ViewContent", {
+      content_name: "Landing ROMPE EL CICLO DE QUEDARTE SIN DINERO",
+      content_category: "ebook",
+      value: 5,
+      currency: "USD",
+    });
+
+    const marks = { 25: false, 50: false, 75: false, 100: false };
+    const onScroll = () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      if (h <= 0) return;
+      const pct = Math.round((window.scrollY / h) * 100);
+      (Object.keys(marks) as unknown as number[]).forEach((k) => {
+        if (!marks[k as keyof typeof marks] && pct >= k) {
+          marks[k as keyof typeof marks] = true;
+          trackPixelCustom("ScrollDepth", { percent: k });
+        }
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
     <div
       className="min-h-screen font-ms-body overflow-x-hidden"
@@ -161,6 +195,7 @@ export function ModoSobrevivirLanding() {
     </div>
   );
 }
+
 
 /* =========================== 1. URGENCY BAR (rotating) =========================== */
 function UrgencyBar() {
