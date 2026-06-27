@@ -234,9 +234,13 @@ function Hero() {
         <div className="mt-8">
           <img
             src={heroMockup}
-            alt="MODO SOBREVIVIR 2026"
-            className="mx-auto w-full max-w-xs sm:max-w-sm rounded-2xl shadow-2xl"
+            alt="Rompe el ciclo de quedarte sin dinero"
+            width={1100}
+            height={619}
+            className="mx-auto w-full max-w-md sm:max-w-lg rounded-2xl shadow-2xl"
             loading="eager"
+            decoding="async"
+            fetchPriority="high"
           />
         </div>
 
