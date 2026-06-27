@@ -1018,7 +1018,7 @@ function Investment() {
           </div>
 
           <div className="mt-8">
-            <Cta full>Acceso inmediato por $5 USD</Cta>
+            <Cta full anchor>Acceso inmediato por $5 USD</Cta>
             <p className="mt-3 text-[13px]">Pago único · Garantía 7 días · Acceso de por vida</p>
           </div>
 
