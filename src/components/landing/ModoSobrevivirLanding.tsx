@@ -129,8 +129,6 @@ export function ModoSobrevivirLanding() {
       className="min-h-screen font-ms-body overflow-x-hidden"
       style={{ background: C.bg, color: C.text }}
     >
-      <UrgencyBar />
-      <div className="h-10" aria-hidden />
       <Hero />
       <Pain />
       <Stats />
@@ -151,34 +149,6 @@ export function ModoSobrevivirLanding() {
   );
 }
 
-/* =========================== 1. URGENCY BAR (marquee) =========================== */
-function UrgencyBar() {
-  const messages = [
-    "🔥 92% de descuento por tiempo limitado",
-    "↩ Garantía de 7 días · Compra 100% segura",
-    "⚡ Acceso inmediato tras el pago",
-    "💳 De $65 USD por apenas $5 USD",
-  ];
-  const loop = [...messages, ...messages, ...messages, ...messages];
-  return (
-    <div
-      className="fixed top-0 left-0 right-0 z-[9999] text-white overflow-hidden ms-marquee-pause"
-      style={{ background: C.red, height: 40 }}
-    >
-      <div className="ms-marquee-track flex items-center whitespace-nowrap h-full" style={{ width: "max-content" }}>
-        {loop.map((m, i) => (
-          <span
-            key={i}
-            className="font-ms-body font-medium text-[13px] sm:text-sm px-6 inline-flex items-center"
-          >
-            {m}
-            <span className="mx-6 opacity-50">•</span>
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 /* =========================== 2. HERO =========================== */
 function Hero() {
