@@ -47,11 +47,22 @@ const C = {
 };
 
 /* ---------------------------- helpers ---------------------------- */
+function trackPixel(event: string, params?: Record<string, any>) {
+  if (typeof window !== "undefined" && (window as any).fbq) {
+    (window as any).fbq("track", event, params);
+  }
+}
+function trackPixelCustom(event: string, params?: Record<string, any>) {
+  if (typeof window !== "undefined" && (window as any).fbq) {
+    (window as any).fbq("trackCustom", event, params);
+  }
+}
 function scrollToPrecio(e?: React.MouseEvent) {
   e?.preventDefault();
   const el = document.getElementById("precio-hero");
   if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
+
 
 function useReveal<T extends HTMLElement>() {
   const ref = useRef<T>(null);
