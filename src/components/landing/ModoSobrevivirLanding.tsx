@@ -200,7 +200,7 @@ function Hero() {
             letterSpacing: "-0.01em",
           }}
         >
-          Deja de preocuparte por hacia dónde va tu dinero{"\n"}y aprende a controlarlo aunque ganes poco
+          Aprende a organizar tu dinero y deja de llegar ajustado a fin de mes, incluso si tu sueldo no aumenta
         </h1>
 
         <p
@@ -211,8 +211,7 @@ function Hero() {
             border: "1px solid rgba(255,255,255,0.15)"
           }}
         >
-          Un método simple para organizar lo que ganas, controlar en qué lo gastas y
-          empezar a ahorrar sin necesitar ganar más.
+          La forma más simple de controlar tus ingresos y gastos, usada por miles de personas.
         </p>
 
         <div className="mt-8">
