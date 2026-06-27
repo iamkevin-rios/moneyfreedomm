@@ -233,6 +233,19 @@ function Hero() {
           dejar de vivir al día sin importar cuánto ganen.
         </p>
 
+        {/* Hero image */}
+        <div className="mt-6 rounded-2xl overflow-hidden shadow-lg">
+          <img
+            src={heroMujerTelefono}
+            alt="Mujer sonriente mostrando el ebook Rompe el Ciclo de Quedarte sin Dinero en su teléfono"
+            width={1200}
+            height={675}
+            loading="eager"
+            fetchPriority="high"
+            className="w-full h-auto"
+          />
+        </div>
+
         {/* Día 1 vs Día 15 */}
         <div className="mt-6 grid grid-cols-2 gap-3">
           <div
