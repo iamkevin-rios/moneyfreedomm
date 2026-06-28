@@ -13,6 +13,7 @@ import testimonialMariaJose from "@/assets/testimonial-maria-jose.webp.asset.jso
 import testimonialRoberto from "@/assets/testimonial-roberto.webp.asset.json";
 import testimonialFernanda from "@/assets/testimonial-fernanda.webp.asset.json";
 import garantiaBadgesAsset from "@/assets/garantia-badges-nuevo.webp.asset.json";
+import pagoSeguroAsset from "@/assets/pago-seguro.webp.asset.json";
 const garantiaBadges = garantiaBadgesAsset.url;
 import logoRespaldo1 from "@/assets/logo-respaldo-1.webp.asset.json";
 import logoRespaldo2 from "@/assets/logo-respaldo-2.webp.asset.json";
@@ -970,6 +971,19 @@ function Pricing() {
 
           <div className="mt-7">
             <Cta full>Sí, quiero mi copia ahora por $5 USD</Cta>
+          </div>
+
+          <div className="mt-6 rounded-xl bg-white p-3 sm:p-4">
+            <img
+              src={pagoSeguroAsset.url}
+              alt="Encriptación SSL protegida, pago seguro garantizado, PayPal, Visa, MasterCard, American Express y medios propios de cada país"
+              width={1280}
+              height={720}
+              loading="lazy"
+              decoding="async"
+              className="block w-full h-auto rounded-md"
+              style={{ aspectRatio: "16 / 9", objectFit: "contain" }}
+            />
           </div>
         </div>
       </Reveal>
