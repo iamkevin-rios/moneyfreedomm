@@ -971,21 +971,6 @@ function Pricing() {
           <div className="mt-7">
             <Cta full>Sí, quiero mi copia ahora por $5 USD</Cta>
           </div>
-
-          <p className="mt-4 text-center text-[12.5px]" style={{ color: "rgba(255,255,255,0.78)" }}>
-            Acceso inmediato · Pago seguro · Garantía 7 días sin preguntas
-          </p>
-
-          <div
-            className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[12.5px]"
-            style={{ color: "rgba(255,255,255,0.85)" }}
-          >
-            <span>+2,847 personas satisfechas</span>
-            <span className="opacity-40">|</span>
-            <span>Garantía 7 días</span>
-            <span className="opacity-40">|</span>
-            <span>Acceso inmediato</span>
-          </div>
         </div>
       </Reveal>
     </section>
