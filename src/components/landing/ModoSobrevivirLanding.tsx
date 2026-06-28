@@ -971,6 +971,19 @@ function Pricing() {
           <div className="mt-7">
             <Cta full>Sí, quiero mi copia ahora por $5 USD</Cta>
           </div>
+
+          <div className="mt-6 rounded-xl bg-white p-3 sm:p-4">
+            <img
+              src={pagoSeguroAsset.url}
+              alt="Encriptación SSL protegida, pago seguro garantizado, PayPal, Visa, MasterCard, American Express y medios propios de cada país"
+              width={1280}
+              height={720}
+              loading="lazy"
+              decoding="async"
+              className="block w-full h-auto rounded-md"
+              style={{ aspectRatio: "16 / 9", objectFit: "contain" }}
+            />
+          </div>
         </div>
       </Reveal>
     </section>
