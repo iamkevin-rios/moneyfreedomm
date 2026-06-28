@@ -13,6 +13,7 @@ import testimonialMariaJose from "@/assets/testimonial-maria-jose.webp.asset.jso
 import testimonialRoberto from "@/assets/testimonial-roberto.webp.asset.json";
 import testimonialFernanda from "@/assets/testimonial-fernanda.webp.asset.json";
 import garantiaBadgesAsset from "@/assets/garantia-badges-nuevo.webp.asset.json";
+import pagoSeguroAsset from "@/assets/pago-seguro.webp.asset.json";
 const garantiaBadges = garantiaBadgesAsset.url;
 import logoRespaldo1 from "@/assets/logo-respaldo-1.webp.asset.json";
 import logoRespaldo2 from "@/assets/logo-respaldo-2.webp.asset.json";
