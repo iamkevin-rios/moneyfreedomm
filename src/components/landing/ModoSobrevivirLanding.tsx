@@ -972,8 +972,14 @@ function Pricing() {
           <div className="mt-7">
             <Cta full>Sí, quiero mi copia ahora por $5 USD</Cta>
           </div>
+        </div>
 
-          <div className="mt-6 rounded-xl bg-white p-3 sm:p-4">
+        {/* Pago seguro: fuera del recuadro transparente y ancho completo en móvil */}
+        <div className="mt-4 px-4 sm:px-6">
+          <div
+            className="mx-auto max-w-xl rounded-xl bg-white p-3 sm:p-4"
+            style={{ boxShadow: "0 4px 24px rgba(0,0,0,0.20)" }}
+          >
             <img
               src={pagoSeguroAsset.url}
               alt="Encriptación SSL protegida, pago seguro garantizado, PayPal, Visa, MasterCard, American Express y medios propios de cada país"
