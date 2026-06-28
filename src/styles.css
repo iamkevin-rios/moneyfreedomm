@@ -264,3 +264,6 @@ html {
     -moz-osx-font-smoothing: grayscale;
   }
 }
+#lovable-badge, .lovable-badge { 
+  display: none !important; 
+}
