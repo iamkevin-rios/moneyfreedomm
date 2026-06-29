@@ -1,8 +1,14 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import heroMockupAsset from "@/assets/hero-rompe-ciclo.webp.asset.json";
 import heroMujerTelefonoAsset from "@/assets/hero-mujer-telefono.webp.asset.json";
+import heroMujerTabletAsset from "@/assets/hero-mujer-tablet.webp.asset.json";
 const heroMockup = heroMockupAsset.url;
 const heroMujerTelefono = heroMujerTelefonoAsset.url;
+const heroMujerTablet = heroMujerTabletAsset.url;
+const heroSlides = [
+  { src: heroMujerTelefono, alt: "Mujer sonriente mostrando el ebook Rompe el Ciclo en su teléfono" },
+  { src: heroMujerTablet, alt: "Mujer feliz sosteniendo una tablet con el ebook Rompe el Ciclo de Quedarte sin Dinero" },
+];
 
 import bono1Img from "@/assets/bono-1-comidas.webp";
 import bono2Img from "@/assets/bono-2-apps.webp";
@@ -242,6 +248,47 @@ function UrgencyBar() {
 
 
 
+/* =========================== HERO CAROUSEL =========================== */
+function HeroCarousel() {
+  const [idx, setIdx] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setIdx((i) => (i + 1) % heroSlides.length), 3000);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <div
+      className="mt-6 rounded-2xl overflow-hidden shadow-lg relative"
+      style={{ aspectRatio: "16 / 9" }}
+    >
+      {heroSlides.map((s, i) => (
+        <img
+          key={s.src}
+          src={s.src}
+          alt={s.alt}
+          width={1200}
+          height={675}
+          loading={i === 0 ? "eager" : "lazy"}
+          fetchPriority={i === 0 ? "high" : "low"}
+          className="absolute inset-0 w-full h-full object-cover transition-opacity duration-700"
+          style={{ opacity: idx === i ? 1 : 0 }}
+        />
+      ))}
+      <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1.5">
+        {heroSlides.map((_, i) => (
+          <span
+            key={i}
+            className="h-1.5 rounded-full transition-all"
+            style={{
+              width: idx === i ? 18 : 6,
+              background: idx === i ? "#fff" : "rgba(255,255,255,0.6)",
+            }}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /* =========================== 2. HERO =========================== */
 function Hero() {
   return (
@@ -278,18 +325,9 @@ function Hero() {
           dejar de vivir al día sin importar cuánto ganen.
         </p>
 
-        {/* Hero image */}
-        <div className="mt-6 rounded-2xl overflow-hidden shadow-lg">
-          <img
-            src={heroMujerTelefono}
-            alt="Mujer sonriente mostrando el ebook Rompe el Ciclo de Quedarte sin Dinero en su teléfono"
-            width={1200}
-            height={675}
-            loading="eager"
-            fetchPriority="high"
-            className="w-full h-auto"
-          />
-        </div>
+        {/* Hero image carousel */}
+        <HeroCarousel />
+
 
         {/* Día 1 vs Día 15 */}
         <div className="mt-6 grid grid-cols-2 gap-3">
