@@ -252,61 +252,80 @@ function UrgencyBar() {
 function SocialProofNotifications() {
   const [show, setShow] = useState(false);
   const [idx, setIdx] = useState(0);
-  const [textVisible, setTextVisible] = useState(true);
+  const [textVisible, setTextVisible] = useState(false);
 
   const messages = [
-    "🔴 23 personas están viendo esta página ahora",
-    "✅ Alguien de Ancón acaba de conseguir su copia",
-    "✅ Alguien de Surco acaba de conseguir su copia",
-    "✅ Alguien de trujillo acaba de conseguir su copia",
-    "🔴 17 personas están viendo esta página ahora",
-    "✅ Alguien de Villa el salvador acaba de conseguir su copia",
+    "30 personas están viendo esta página ahora",
+    "Alguien de Miraflores acaba de comprarlo",
+    "28 personas están viendo esta página ahora",
+    "Alguien de Arequipa acaba de comprarlo",
+    "Alguien de San Juan de Lurigancho acaba de comprarlo",
+    "Alguien de Chiclayo acaba de comprarlo",
+    "Alguien de Callao acaba de comprarlo",
+    "33 personas están viendo esta página ahora",
+    "Alguien de Trujillo acaba de comprarlo",
+    "Alguien de Villa El Salvador acaba de comprarlo",
   ];
 
   useEffect(() => {
-    const t = setTimeout(() => setShow(true), 5000);
-    return () => clearTimeout(t);
+    // First appearance after 5-7 seconds
+    const firstTimer = setTimeout(() => {
+      setIdx(0);
+      setShow(true);
+    }, 5000 + Math.floor(Math.random() * 2000));
+
+    return () => clearTimeout(firstTimer);
   }, []);
 
   useEffect(() => {
     if (!show) return;
-    let t: ReturnType<typeof setTimeout>;
-    const next = () => {
+    // Card stays visible for 4-5 seconds, then hides
+    const hideTimer = setTimeout(() => setShow(false), 4000 + Math.floor(Math.random() * 1000));
+    return () => clearTimeout(hideTimer);
+  }, [show]);
+
+  useEffect(() => {
+    if (show) return;
+    // After hiding, wait 5-7 seconds and show the next message
+    const nextTimer = setTimeout(() => {
       setIdx((i) => (i + 1) % messages.length);
-      t = setTimeout(next, 5000 + Math.floor(Math.random() * 2000));
-    };
-    t = setTimeout(next, 5000 + Math.floor(Math.random() * 2000));
-    return () => clearTimeout(t);
+      setShow(true);
+    }, 5000 + Math.floor(Math.random() * 2000));
+    return () => clearTimeout(nextTimer);
   }, [show, messages.length]);
 
   useEffect(() => {
-    setTextVisible(false);
-    const t = setTimeout(() => setTextVisible(true), 180);
+    // Fade text in slightly after card opens
+    if (!show) {
+      setTextVisible(false);
+      return;
+    }
+    const t = setTimeout(() => setTextVisible(true), 120);
     return () => clearTimeout(t);
-  }, [idx]);
+  }, [show, idx]);
 
   return (
     <div
-      className="fixed bottom-44 left-4 sm:bottom-4 z-[9999] max-w-[260px] pointer-events-none"
+      className="fixed bottom-4 left-3 sm:bottom-4 sm:left-4 z-[9999] w-[calc(100%-1.5rem)] max-w-[260px] sm:max-w-[280px] pointer-events-none"
       style={{
         opacity: show ? 1 : 0,
-        transform: show ? "translateY(0)" : "translateY(20px)",
-        transition: "opacity 0.5s ease-out, transform 0.5s cubic-bezier(.2,.8,.2,1)",
+        transform: show ? "translateY(0)" : "translateY(16px)",
+        transition: "opacity 0.6s ease-out, transform 0.6s cubic-bezier(.2,.8,.2,1)",
       }}
       aria-live="polite"
       aria-atomic="true"
     >
-      <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-3 flex items-start gap-3 pointer-events-none">
+      <div className="bg-white rounded-xl sm:rounded-2xl shadow-xl border border-gray-100 p-2.5 sm:p-3 flex items-start gap-2.5 sm:gap-3 pointer-events-auto">
         <span className="relative flex h-2.5 w-2.5 shrink-0 mt-1">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
-          <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500" />
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
+          <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500" />
         </span>
         <p
-          className="text-[13px] font-medium text-gray-800 leading-snug"
+          className="text-[12px] sm:text-[13px] font-medium text-gray-800 leading-snug"
           style={{
             opacity: textVisible ? 1 : 0,
-            transform: textVisible ? "translateY(0)" : "translateY(6px)",
-            transition: "opacity 0.25s ease, transform 0.25s cubic-bezier(.2,.8,.2,1)",
+            transform: textVisible ? "translateY(0)" : "translateY(5px)",
+            transition: "opacity 0.35s ease, transform 0.35s cubic-bezier(.2,.8,.2,1)",
           }}
         >
           {messages[idx]}
@@ -315,6 +334,7 @@ function SocialProofNotifications() {
     </div>
   );
 }
+
 
 /* =========================== HERO CAROUSEL =========================== */
 function HeroCarousel() {
