@@ -287,7 +287,7 @@ function SocialProofNotifications() {
 
   return (
     <div
-      className="fixed bottom-16 left-4 sm:bottom-4 z-[9999] max-w-[260px] pointer-events-none"
+      className="fixed bottom-28 left-4 sm:bottom-4 z-[9999] max-w-[260px] pointer-events-none"
       style={{
         opacity: show ? 1 : 0,
         transform: show ? "translateY(0)" : "translateY(20px)",
