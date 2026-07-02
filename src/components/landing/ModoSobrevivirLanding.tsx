@@ -248,7 +248,73 @@ function UrgencyBar() {
   );
 }
 
+/* =========================== SOCIAL PROOF POPUP =========================== */
+function SocialProofNotifications() {
+  const [show, setShow] = useState(false);
+  const [idx, setIdx] = useState(0);
+  const [textVisible, setTextVisible] = useState(true);
 
+  const messages = [
+    "🔴 23 personas están viendo esta página ahora",
+    "✅ Alguien de Ancón acaba de conseguir su copia",
+    "✅ Alguien de Surco acaba de conseguir su copia",
+    "✅ Alguien de trujillo acaba de conseguir su copia",
+    "🔴 17 personas están viendo esta página ahora",
+    "✅ Alguien de Villa el salvador acaba de conseguir su copia",
+  ];
+
+  useEffect(() => {
+    const t = setTimeout(() => setShow(true), 5000);
+    return () => clearTimeout(t);
+  }, []);
+
+  useEffect(() => {
+    if (!show) return;
+    let t: ReturnType<typeof setTimeout>;
+    const next = () => {
+      setIdx((i) => (i + 1) % messages.length);
+      t = setTimeout(next, 5000 + Math.floor(Math.random() * 2000));
+    };
+    t = setTimeout(next, 5000 + Math.floor(Math.random() * 2000));
+    return () => clearTimeout(t);
+  }, [show, messages.length]);
+
+  useEffect(() => {
+    setTextVisible(false);
+    const t = setTimeout(() => setTextVisible(true), 180);
+    return () => clearTimeout(t);
+  }, [idx]);
+
+  return (
+    <div
+      className="fixed bottom-16 left-4 sm:bottom-4 z-[9999] max-w-[260px] pointer-events-none"
+      style={{
+        opacity: show ? 1 : 0,
+        transform: show ? "translateY(0)" : "translateY(20px)",
+        transition: "opacity 0.5s ease-out, transform 0.5s cubic-bezier(.2,.8,.2,1)",
+      }}
+      aria-live="polite"
+      aria-atomic="true"
+    >
+      <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-3 flex items-start gap-3 pointer-events-auto">
+        <span className="relative flex h-2.5 w-2.5 shrink-0 mt-1">
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
+          <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500" />
+        </span>
+        <p
+          className="text-[13px] font-medium text-gray-800 leading-snug"
+          style={{
+            opacity: textVisible ? 1 : 0,
+            transform: textVisible ? "translateY(0)" : "translateY(6px)",
+            transition: "opacity 0.25s ease, transform 0.25s cubic-bezier(.2,.8,.2,1)",
+          }}
+        >
+          {messages[idx]}
+        </p>
+      </div>
+    </div>
+  );
+}
 
 /* =========================== HERO CAROUSEL =========================== */
 function HeroCarousel() {
