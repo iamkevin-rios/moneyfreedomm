@@ -1069,7 +1069,10 @@ function Pricing() {
             height={800}
             loading="lazy"
             decoding="async"
-            className="w-full h-auto rounded-2xl block"
+            onDoubleClick={() => {
+              document.getElementById("cta-quiero-copia")?.scrollIntoView({ behavior: "smooth", block: "center" });
+            }}
+            className="w-full h-auto rounded-2xl block cursor-pointer select-none"
             style={{ boxShadow: "0 8px 40px rgba(0,0,0,0.35)" }}
           />
         </div>
