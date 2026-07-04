@@ -1055,6 +1055,19 @@ function Pricing() {
           Lo que te llevas hoy
         </h2>
 
+        <div className="mb-6 -mx-2 sm:mx-0">
+          <img
+            src={bundleValorAsset.url}
+            alt="Bundle completo 4 en 1: ebook Rompe el ciclo y 3 bonos con valor real de más de $300 USD"
+            width={800}
+            height={800}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-auto rounded-2xl block"
+            style={{ boxShadow: "0 8px 40px rgba(0,0,0,0.35)" }}
+          />
+        </div>
+
         <div
           className="rounded-2xl p-7 md:p-9"
           style={{
