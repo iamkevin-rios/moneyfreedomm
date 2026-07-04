@@ -349,22 +349,25 @@ function HeroCarousel() {
   }, []);
   return (
     <div
-      className="mt-6 rounded-2xl overflow-hidden shadow-lg relative"
+      className="mt-6 rounded-2xl overflow-hidden shadow-lg relative bg-black"
       style={{ aspectRatio: "16 / 9" }}
     >
-      {heroSlides.map((s, i) => (
-        <img
-          key={s.src}
-          src={s.src}
-          alt={s.alt}
-          width={1200}
-          height={675}
-          loading={i === 0 ? "eager" : "lazy"}
-          fetchPriority={i === 0 ? "high" : "low"}
-          className="absolute inset-0 w-full h-full object-cover transition-opacity duration-700"
-          style={{ opacity: idx === i ? 1 : 0 }}
-        />
-      ))}
+      {heroSlides.map((s, i) => {
+        const contain = i === 2;
+        return (
+          <img
+            key={s.src}
+            src={s.src}
+            alt={s.alt}
+            width={1200}
+            height={675}
+            loading={i === 0 ? "eager" : "lazy"}
+            fetchPriority={i === 0 ? "high" : "low"}
+            className={`absolute inset-0 w-full h-full transition-opacity duration-700 ${contain ? "object-contain" : "object-cover"}`}
+            style={{ opacity: idx === i ? 1 : 0 }}
+          />
+        );
+      })}
       <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1.5">
         {heroSlides.map((_, i) => (
           <span
