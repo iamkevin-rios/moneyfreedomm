@@ -2,13 +2,16 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import heroMockupAsset from "@/assets/hero-rompe-ciclo.webp.asset.json";
 import heroMujerTelefonoAsset from "@/assets/hero-mujer-telefono.webp.asset.json";
 import heroMujerTabletAsset from "@/assets/hero-mujer-tablet.webp.asset.json";
+import heroMockupBundleAsset from "@/assets/hero-mockup-bundle.webp.asset.json";
 import bundleValorAsset from "@/assets/bundle-valor.webp.asset.json";
 const heroMockup = heroMockupAsset.url;
 const heroMujerTelefono = heroMujerTelefonoAsset.url;
 const heroMujerTablet = heroMujerTabletAsset.url;
+const heroMockupBundle = heroMockupBundleAsset.url;
 const heroSlides = [
   { src: heroMujerTelefono, alt: "Mujer sonriente mostrando el ebook Rompe el Ciclo en su teléfono" },
   { src: heroMujerTablet, alt: "Mujer feliz sosteniendo una tablet con el ebook Rompe el Ciclo de Quedarte sin Dinero" },
+  { src: heroMockupBundle, alt: "Mockup del ebook Rompe el Ciclo de Quedarte sin Dinero con tablet y teléfono, del caos financiero al control" },
 ];
 
 import bono1Img from "@/assets/bono-1-comidas.webp";
