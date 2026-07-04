@@ -1118,7 +1118,7 @@ function Pricing() {
             </p>
           </div>
 
-          <div className="mt-7">
+          <div className="mt-7" id="cta-quiero-copia">
             <Cta full>Sí, quiero mi copia ahora por $5 USD</Cta>
           </div>
         </div>
