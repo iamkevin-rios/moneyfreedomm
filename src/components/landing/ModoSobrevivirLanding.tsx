@@ -416,8 +416,8 @@ function Hero() {
 
         {/* Subheadline */}
         <p className="mt-4 text-[14px] sm:text-[15px] leading-relaxed" style={{ color: "#555" }}>
-          La forma más simple de controlar tus ingresos y gastos, usada por miles de personas para
-          dejar de vivir al día sin importar cuánto ganen.
+          El Radar Anti-Deuda te equipa para detectar esas fugas invisibles que agotan tu salario,
+          transformando tu presupuesto en una fortaleza inexpugnable.
         </p>
 
         {/* Hero image carousel */}
