@@ -406,9 +406,9 @@ function Hero() {
             letterSpacing: "-0.02em",
           }}
         >
-          Aprende a organizar tu dinero y deja de llegar ajustado{" "}
+          Desvela los misterios de tu dinero. Elimina gastos ocultos, recorta sin dolor{" "}
           <span style={{ color: C.blue }}>
-            a fin de mes, incluso si tu sueldo no aumenta.
+            &nbsp;y edifica un futuro financiero sólido, libre de ataduras.
           </span>
         </h1>
 
