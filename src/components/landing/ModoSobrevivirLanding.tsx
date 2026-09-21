@@ -1069,7 +1069,7 @@ function Pricing() {
             height={800}
             loading="lazy"
             decoding="async"
-            onDoubleClick={() => {
+            onClick={() => {
               document.getElementById("cta-quiero-copia")?.scrollIntoView({ behavior: "smooth", block: "center" });
             }}
             className="w-full h-auto rounded-2xl block cursor-pointer select-none"
